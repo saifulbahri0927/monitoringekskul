@@ -1,0 +1,3238 @@
+<style>#navbar,#navbar-iframe,.navbar,.header-outer,.footer-outer,.sidebar,.post-title,.date-header,.post-footer,.blog-pager,.comments,.post-body br{display:none!important}html,body{margin:0!important;padding:0!important;overflow:hidden!important;width:100%!important;height:100%!important;background:#F4F6FB!important}#app-root-shell{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;overflow-y:auto!important;overflow-x:hidden!important;background:#F4F6FB!important;font-family:'Poppins',sans-serif!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Poppins', 'sans-serif'] },
+        colors: {
+          brand: {
+            indigo: '#5541D7',
+            coral: '#E05A47',
+            emerald: '#1F9D68',
+            peach: '#FFEAE3',
+            sage: '#E8F7EE',
+            canvas: '#F4F6FB'
+          }
+        }
+      }
+    }
+  };
+</script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<style>
+  #app-root-shell * { font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+  .glass-card { background: #FFFFFF; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04); }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  #app-root-shell::-webkit-scrollbar, #app-root-shell *::-webkit-scrollbar { width: 6px; height: 6px; }
+  #app-root-shell::-webkit-scrollbar-thumb, #app-root-shell *::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+  @media print {
+    html, body, #app-root-shell, #main-app-view, #main-scroll-area {
+      position: static !important;
+      overflow: visible !important;
+      height: auto !important;
+      width: 100% !important;
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    #desktop-sidebar, #desktop-right-panel, #mobile-bottom-nav, #top-header-bar, .no-print { display: none !important; }
+    .print-only-sheet { display: block !important; }
+  }
+</style>
+
+<div id="app-root-shell" class="antialiased text-slate-800 selection:bg-brand-indigo/15 selection:text-brand-indigo">
+  <div id="toast-container" class="fixed top-4 right-4 z-[2147483647] flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <div id="app-modal-backdrop" class="fixed inset-0 z-[2147483646] bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="app-modal-content" class="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-lg p-5 sm:p-6 my-auto"></div>
+  </div>
+
+  <div id="login-view" class="min-h-screen flex flex-col justify-between bg-brand-canvas p-4 sm:p-6">
+    <div id="login-preview-bar" class="hidden max-w-md mx-auto w-full mb-3">
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-amber-900">
+        <span class="font-bold">Mode Pratinjau Aktif</span>
+        <span class="text-[11px] text-amber-700">Akun demo siap uji</span>
+      </div>
+    </div>
+
+    <div class="max-w-md mx-auto w-full my-auto">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div id="login-logo-box" class="w-20 h-20 rounded-2xl bg-indigo-50 border border-indigo-100 p-2 flex items-center justify-center shadow-xs"></div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-brand-indigo text-[11px] font-bold tracking-wide uppercase">
+              Sistem Monitoring Terpadu
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 leading-snug">
+              Monitoring Ekskul<br />SMK Islam Al-Amin
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">
+              Absensi GPS Pelatih • Konfirmasi Siswa • Penilaian Ekskul
+            </p>
+          </div>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1.5">Username / Email</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </span>
+              <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username atau email"
+                class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm font-medium focus:outline-none focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/15 transition-all" />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </span>
+              <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan kata sandi"
+                class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm font-medium focus:outline-none focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/15 transition-all" />
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login-submit"
+            class="w-full py-3.5 px-5 rounded-2xl bg-brand-indigo hover:bg-indigo-700 active:scale-[0.99] disabled:opacity-60 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            <span>Masuk ke Sistem</span>
+          </button>
+        </form>
+
+        <div id="preview-quick-login-box" class="hidden pt-4 border-t border-slate-100 space-y-2.5">
+          <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider text-center">Isi Cepat &amp; Masuk Akun Demo</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-quick-role="admin"
+              class="py-2.5 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-brand-indigo border border-indigo-200/80 text-[11px] font-bold transition-all flex flex-col items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>Kesiswaan</span>
+            </button>
+            <button type="button" data-quick-role="pelatih"
+              class="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-emerald border border-emerald-200/80 text-[11px] font-bold transition-all flex flex-col items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <circle cx="12" cy="11" r="3" />
+              </svg>
+              <span>Pelatih</span>
+            </button>
+            <button type="button" data-quick-role="siswa"
+              class="py-2.5 px-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-brand-coral border border-orange-200/80 text-[11px] font-bold transition-all flex flex-col items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <span>Ketua Siswa</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-[11px] text-slate-400 font-medium pt-4">
+      Copyright By. Saiful Bahri, S.Hum
+    </footer>
+  </div>
+
+  <div id="main-app-view" class="hidden min-h-screen flex flex-col lg:flex-row bg-brand-canvas">
+
+    <aside id="desktop-sidebar" class="hidden lg:flex lg:w-64 xl:w-72 shrink-0 flex-col justify-between bg-white border-r border-slate-200/80 p-5 sticky top-0 h-screen">
+      <div class="space-y-6 overflow-y-auto pr-1">
+        <div class="flex items-center gap-3 px-1">
+          <div id="sidebar-logo-box" class="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-100 p-1.5 flex items-center justify-center shrink-0"></div>
+          <div class="min-w-0">
+            <h2 class="text-sm font-extrabold text-slate-900 truncate">SMK Islam Al-Amin</h2>
+            <p class="text-[11px] text-slate-500 truncate">Monitoring Ekstrakurikuler</p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span id="sidebar-role-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-brand-indigo uppercase">PELATIH</span>
+            <span id="sidebar-ekskul-tag" class="text-[11px] font-semibold text-slate-500 truncate">Paskibra</span>
+          </div>
+          <p id="sidebar-user-name" class="text-xs font-extrabold text-slate-900 truncate pt-1">Nama Pengguna</p>
+        </div>
+
+        <nav id="desktop-nav-list" class="space-y-1.5"></nav>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <button type="button" id="btn-desktop-logout"
+          class="w-full py-2.5 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span>Keluar Aplikasi</span>
+        </button>
+        <p class="text-[10px] text-center text-slate-400">Copyright By. Saiful Bahri, S.Hum</p>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="top-header-bar" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="mobile-header-logo-box" class="lg:hidden w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 p-1 flex items-center justify-center shrink-0"></div>
+            <div class="min-w-0">
+              <h1 id="page-header-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Dashboard Monitoring</h1>
+              <p id="page-header-subtitle" class="text-[11px] text-slate-500 truncate">SMK Islam Al-Amin • Cikarang Utara</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="header-preview-pill" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold tracking-wide">
+              PREVIEW
+            </span>
+            <button type="button" id="btn-mobile-logout"
+              class="lg:hidden py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-scroll-area" class="flex-1 px-4 sm:px-6 py-5 pb-24 lg:pb-8">
+        <div id="page-content-container" class="max-w-4xl mx-auto space-y-5"></div>
+        <footer class="lg:hidden text-center text-[11px] text-slate-400 font-medium pt-8 pb-2 no-print">
+          Copyright By. Saiful Bahri, S.Hum
+        </footer>
+      </main>
+    </div>
+
+    <aside id="desktop-right-panel" class="hidden xl:flex xl:w-80 shrink-0 flex-col gap-5 bg-white border-l border-slate-200/80 p-5 sticky top-0 h-screen overflow-y-auto">
+      <div id="right-panel-content" class="space-y-5"></div>
+    </aside>
+
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 shadow-lg">
+      <div id="mobile-nav-list" class="max-w-lg mx-auto grid grid-cols-4 gap-1"></div>
+    </nav>
+  </div>
+</div>
+
+<script>
+  (function () {
+    try {
+      // Pastikan meta viewport mobile aktif di halaman Blogger
+      if (!document.querySelector('meta[name="viewport"]')) {
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+        document.head.appendChild(meta);
+      }
+      document.title = 'Monitoring Ekskul SMK Islam Al-Amin';
+
+      // Keluarkan shell dari .post-body Blogger secara sinkron agar tampilan layar penuh tidak terpotong.
+      var shell = document.getElementById('app-root-shell');
+      if (shell && shell.parentElement !== document.body) {
+        document.body.appendChild(shell);
+        Array.prototype.slice.call(document.body.children).forEach(function (el) {
+          if (el.id !== 'app-root-shell' && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+      }
+    } catch (e) {
+      console.warn('Takeover init:', e);
+    }
+  })();
+</script>
+
+<script type="module">
+  const IS_PREVIEW = false; // Ubah ke false setelah mengisi FIREBASE_CONFIG dan membuat akun Admin di Firebase Auth + koleksi users/{uid}
+
+  const SCHOOL_LOGO_PRIMARY = 'https://lh3.googleusercontent.com/d/1-DaCwAct-c6ZR2gfjCxRukyWvn0XJvhp';
+  const SCHOOL_LOGO_FALLBACK = 'https://drive.google.com/thumbnail?id=1-DaCwAct-c6ZR2gfjCxRukyWvn0XJvhp&sz=w400';
+  const AUTH_EMAIL_DOMAIN = 'ekskul.smkalamin.sch.id';
+  const MAX_PHOTO_CHARS = 450000;
+
+  const DEFAULT_SCHOOL_GPS = {
+    namaSekolah: 'SMK Islam Al-Amin',
+    alamat: 'Jl. Industri No. 12, Cikarang Utara, Kab. Bekasi',
+    latitude: -6.26535,
+    longitude: 107.16842,
+    radiusMeter: 100
+  };
+
+  let fbAppMod = null;
+  let fbApp = null;
+  let fbDb = null;
+  let fbMod = null;
+  let fbAuth = null;
+  let fbAuthMod = null;
+
+  const FIREBASE_CONFIG = {
+   apiKey: "AIzaSyCiTzSda3poa_m0bFgvQf3Xp1Kl-Z5BEt0",
+  authDomain: "monitoring-ekskul-26.firebaseapp.com",
+  projectId: "monitoring-ekskul-26",
+  storageBucket: "monitoring-ekskul-26.firebasestorage.app",
+  messagingSenderId: "208036290700",
+  appId: "1:208036290700:web:e9b7544081e65ad9055ba9"
+  };
+
+  function toAuthEmail(usernameOrEmail) {
+    const val = String(usernameOrEmail || '').trim().toLowerCase();
+    return val.includes('@') ? val : `${val}@${AUTH_EMAIL_DOMAIN}`;
+  }
+
+  async function initFirebaseIfProduction() {
+    if (IS_PREVIEW) return;
+    try {
+      fbAppMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+      fbMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+      fbAuthMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+      fbApp = fbAppMod.getApps().find((a) => a.name === '[DEFAULT]') || fbAppMod.initializeApp(FIREBASE_CONFIG);
+      fbDb = fbMod.getFirestore(fbApp);
+      fbAuth = fbAuthMod.getAuth(fbApp);
+    } catch (err) {
+      console.error('Firebase init error:', err);
+      showToast('Gagal menginisialisasi koneksi Firebase.', 'error');
+    }
+  }
+
+  async function persistDoc(collectionName, docId, data, merge = false) {
+    if (IS_PREVIEW) return;
+    if (!fbDb || !fbMod) throw new Error('Koneksi Firestore belum siap.');
+    try {
+      const ref = fbMod.doc(fbDb, collectionName, docId);
+      await fbMod.setDoc(ref, data, merge ? { merge: true } : undefined);
+    } catch (err) {
+      console.error(`Firestore write error (${collectionName}/${docId}):`, err);
+      showToast(`Gagal menyimpan data ke server (${err.code || err.message}).`, 'error');
+      throw err;
+    }
+  }
+
+  async function removeDoc(collectionName, docId) {
+    if (IS_PREVIEW) return;
+    if (!fbDb || !fbMod) throw new Error('Koneksi Firestore belum siap.');
+    try {
+      await fbMod.deleteDoc(fbMod.doc(fbDb, collectionName, docId));
+    } catch (err) {
+      console.error(`Firestore delete error (${collectionName}/${docId}):`, err);
+      showToast(`Gagal menghapus data di server (${err.code || err.message}).`, 'error');
+      throw err;
+    }
+  }
+
+  async function loadFirestoreData(user) {
+    if (IS_PREVIEW || !fbDb || !fbMod || !user) return;
+    state.isLoading = true;
+    state.loadError = '';
+    try {
+      const isAdmin = user.role === 'admin';
+      const qScoped = (colName) =>
+        isAdmin
+          ? fbMod.collection(fbDb, colName)
+          : fbMod.query(fbMod.collection(fbDb, colName), fbMod.where('ekskulId', '==', user.ekskulId || ''));
+
+      const tasks = [
+        fbMod.getDoc(fbMod.doc(fbDb, 'settings', 'schoolGps')),
+        fbMod.getDocs(fbMod.collection(fbDb, 'ekskul')),
+        fbMod.getDocs(qScoped('students')),
+        fbMod.getDocs(qScoped('attendances')),
+        user.role === 'siswa' ? Promise.resolve(null) : fbMod.getDocs(qScoped('grades')),
+        isAdmin ? fbMod.getDocs(fbMod.collection(fbDb, 'users')) : Promise.resolve(null)
+      ];
+
+      const [gpsSnap, eksSnap, stdSnap, attSnap, grdSnap, usrSnap] = await Promise.all(tasks);
+
+      if (gpsSnap?.exists()) {
+        state.schoolGps = { ...DEFAULT_SCHOOL_GPS, ...gpsSnap.data() };
+      }
+      state.ekskul = eksSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      state.students = stdSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      state.attendances = attSnap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => `${b.tanggal || ''} ${b.jamCheckIn || ''}`.localeCompare(`${a.tanggal || ''} ${a.jamCheckIn || ''}`));
+      state.grades = grdSnap ? grdSnap.docs.map((d) => ({ id: d.id, ...d.data() })) : [];
+      state.users = usrSnap ? usrSnap.docs.map((d) => ({ id: d.id, ...d.data() })) : [user];
+    } catch (err) {
+      console.error('Load Firestore error:', err);
+      state.loadError = err.message || 'Gagal memuat data dari server.';
+      showToast(`Gagal memuat data Firestore: ${err.code || err.message}`, 'error');
+    } finally {
+      state.isLoading = false;
+    }
+  }
+
+  function escapeHTML(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function getTodayISO() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function getCurrentTimeHM() {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function getIndonesianDayName(isoDate) {
+    const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const d = new Date(`${isoDate}T00:00:00`);
+    return days[d.getDay()] || 'Senin';
+  }
+
+  function formatDateIndo(isoDate) {
+    if (!isoDate) return '-';
+    const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1] || ''} ${parts[0]}`;
+  }
+
+  function computeHaversineMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  function getSchoolLogoHTML(sizeClass = 'w-full h-full') {
+    const svgFallback = `
+      <svg class="${sizeClass} text-brand-indigo hidden" viewBox="0 0 64 64" fill="none">
+        <path d="M32 4L56 16V34C56 47.5 45.8 56.5 32 60C18.2 56.5 8 47.5 8 34V16L32 4Z" fill="#EEF2FF" stroke="#5541D7" stroke-width="3"/>
+        <path d="M22 36L32 22L42 36H22Z" fill="#5541D7"/>
+        <circle cx="32" cy="43" r="4" fill="#E05A47"/>
+      </svg>
+    `;
+    return `
+      <img src="${SCHOOL_LOGO_PRIMARY}" alt="Logo SMK Islam Al-Amin"
+        class="${sizeClass} object-contain rounded-lg"
+        onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${SCHOOL_LOGO_FALLBACK}';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}" />
+      ${svgFallback}
+    `;
+  }
+
+  function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const palette = {
+      success: 'bg-brand-emerald text-white border-emerald-500',
+      error: 'bg-rose-600 text-white border-rose-500',
+      warning: 'bg-amber-500 text-white border-amber-400',
+      info: 'bg-slate-900 text-white border-slate-700'
+    };
+    const el = document.createElement('div');
+    el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold flex items-center gap-2.5 transition-all duration-300 ${palette[type] || palette.info}`;
+    el.innerHTML = `<span class="leading-snug">${escapeHTML(message)}</span>`;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('opacity-0', '-translate-y-2');
+      setTimeout(() => el.remove(), 300);
+    }, 3400);
+  }
+
+  function openModal(html) {
+    const backdrop = document.getElementById('app-modal-backdrop');
+    const content = document.getElementById('app-modal-content');
+    if (!backdrop || !content) return;
+    content.innerHTML = html;
+    backdrop.classList.remove('hidden');
+    backdrop.classList.add('flex');
+  }
+
+  function closeModal() {
+    const backdrop = document.getElementById('app-modal-backdrop');
+    if (!backdrop) return;
+    backdrop.classList.add('hidden');
+    backdrop.classList.remove('flex');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  const state = {
+    currentUser: null,
+    activeMenu: 'dashboard',
+    isLoading: false,
+    loadError: '',
+    schoolGps: { ...DEFAULT_SCHOOL_GPS },
+    coachGps: null,
+    cameraStream: null,
+    cameraFacingMode: 'user',
+    capturedSelfieDataUrl: '',
+    studentSelfieDataUrl: '',
+    ekskul: [],
+    users: [],
+    students: [],
+    attendances: [],
+    grades: [],
+    gradeSemester: 'GANJIL',
+    gradeTahunPelajaran: '2026/2027',
+    gradeFilterEkskul: 'ALL',
+    studentSearchQuery: '',
+    filterEkskul: 'ALL',
+    filterStatus: 'ALL',
+    calendarSelectedDate: getTodayISO()
+  };
+
+  function seedPreviewData() {
+    if (!IS_PREVIEW) return;
+    const today = getTodayISO();
+    const todayDay = getIndonesianDayName(today);
+
+    state.ekskul = [
+      { id: 'eks-1', namaEkskul: 'Paskibra', hari: todayDay, jamMulai: '15:00', jamSelesai: '17:00', pelatihNama: 'Budi Santoso, S.Pd' },
+      { id: 'eks-2', namaEkskul: 'Desain Grafis', hari: 'Sabtu', jamMulai: '08:30', jamSelesai: '11:00', pelatihNama: 'Saiful Bahri, S.Hum' },
+      { id: 'eks-3', namaEkskul: 'Futsal', hari: 'Jumat', jamMulai: '15:30', jamSelesai: '17:30', pelatihNama: 'Rizky Pratama, S.Or' }
+    ];
+
+    state.users = [
+      { id: 'usr-admin', nama: 'Waka Kesiswaan', username: 'admin', password: '123', role: 'admin', ekskulId: '', ekskulNama: 'Semua Ekskul', aktif: true },
+      { id: 'usr-pelatih1', nama: 'Budi Santoso, S.Pd', username: 'pelatih1', password: '123', role: 'pelatih', ekskulId: 'eks-1', ekskulNama: 'Paskibra', aktif: true },
+      { id: 'usr-pelatih2', nama: 'Saiful Bahri, S.Hum', username: 'pelatih2', password: '123', role: 'pelatih', ekskulId: 'eks-2', ekskulNama: 'Desain Grafis', aktif: true },
+      { id: 'usr-siswa1', nama: 'Ahmad Fauzi (Ketua)', username: 'ketua1', password: '123', role: 'siswa', ekskulId: 'eks-1', ekskulNama: 'Paskibra', aktif: true }
+    ];
+
+    state.students = [
+      { id: 'std-1', nis: '2425101', namaSiswa: 'Ahmad Fauzi', kelas: 'XI TKJ 1', ekskulId: 'eks-1', ekskulNama: 'Paskibra', aktif: true },
+      { id: 'std-2', nis: '2425102', namaSiswa: 'Siti Nurhaliza', kelas: 'XI AKL 2', ekskulId: 'eks-1', ekskulNama: 'Paskibra', aktif: true },
+      { id: 'std-3', nis: '2425103', namaSiswa: 'Muhammad Rizki', kelas: 'X DKV 1', ekskulId: 'eks-2', ekskulNama: 'Desain Grafis', aktif: true },
+      { id: 'std-4', nis: '2425104', namaSiswa: 'Nadia Putri', kelas: 'X DKV 2', ekskulId: 'eks-2', ekskulNama: 'Desain Grafis', aktif: true }
+    ];
+
+    state.attendances = [
+      {
+        id: 'att-demo-1',
+        tanggal: today,
+        ekskulId: 'eks-1',
+        ekskulNama: 'Paskibra',
+        pelatihUsername: 'pelatih1',
+        pelatihNama: 'Budi Santoso, S.Pd',
+        jamCheckIn: '15:04',
+        jamCheckOut: '',
+        jarakMeter: 22,
+        akurasiMeter: 10,
+        koordinat: '-6.265380, 107.168430',
+        fotoCheckIn: '',
+        fotoCheckOut: '',
+        fotoBuktiSiswa: '',
+        materiLatihan: 'Latihan Formasi Baris-Berbaris & Pengibaran Bendera',
+        konfirmasiSiswa: 'Menunggu',
+        konfirmasiOleh: '',
+        catatanSiswa: '',
+        absensiSiswa: [
+          { studentId: 'std-1', nis: '2425101', namaSiswa: 'Ahmad Fauzi', kelas: 'XI TKJ 1', status: 'Hadir', keterangan: '' },
+          { studentId: 'std-2', nis: '2425102', namaSiswa: 'Siti Nurhaliza', kelas: 'XI AKL 2', status: 'Hadir', keterangan: '' }
+        ],
+        statusPengesahan: 'Menunggu',
+        catatanKesiswaan: ''
+      }
+    ];
+
+    state.grades = [
+      {
+        id: 'eks-1_2026-2027_GANJIL_std-1',
+        ekskulId: 'eks-1',
+        ekskulNama: 'Paskibra',
+        pelatihNama: 'Budi Santoso, S.Pd',
+        semester: 'GANJIL',
+        tahunPelajaran: '2026/2027',
+        studentId: 'std-1',
+        nis: '2425101',
+        namaSiswa: 'Ahmad Fauzi',
+        kelas: 'XI TKJ 1',
+        aspek1: 96,
+        aspek2: 95,
+        aspek3: 94,
+        aspek4: 97,
+        nilaiAngka: 95.5,
+        nilaiHuruf: 'A',
+        deskripsi: 'Siswa/i mampu menguasai materi dan praktik dasar paskibra dengan sangat baik serta disiplin tinggi'
+      }
+    ];
+  }
+
+  function saveSession() {
+    try {
+      if (state.currentUser) {
+        if (IS_PREVIEW) {
+          localStorage.setItem('alamin_ekskul_user', JSON.stringify(state.currentUser));
+        }
+        localStorage.setItem('alamin_ekskul_menu', state.activeMenu);
+      } else {
+        localStorage.removeItem('alamin_ekskul_user');
+        localStorage.removeItem('alamin_ekskul_menu');
+      }
+    } catch (e) {}
+  }
+
+  function restoreSession() {
+    try {
+      const savedMenu = localStorage.getItem('alamin_ekskul_menu');
+      if (savedMenu) state.activeMenu = savedMenu;
+      if (IS_PREVIEW) {
+        const rawUser = localStorage.getItem('alamin_ekskul_user');
+        if (rawUser) state.currentUser = JSON.parse(rawUser);
+      }
+    } catch (e) {}
+  }
+
+  function stopCameraStream() {
+    if (state.cameraStream) {
+      state.cameraStream.getTracks().forEach((track) => track.stop());
+      state.cameraStream = null;
+    }
+  }
+
+  function updateCameraControlsUI(mode = 'coach') {
+    const isStudent = mode === 'student';
+    const videoEl = document.getElementById(isStudent ? 'student-live-camera-video' : 'live-camera-video');
+    const previewEl = document.getElementById(isStudent ? 'student-photo-preview' : 'captured-photo-preview');
+    const placeholderEl = document.getElementById(isStudent ? 'student-camera-placeholder' : 'camera-placeholder-text');
+    const switchBtn = document.getElementById(isStudent ? 'btn-student-switch-camera' : 'btn-switch-camera');
+    const startBtn = document.getElementById(isStudent ? 'btn-student-start-camera' : 'btn-start-camera');
+    const currentDataUrl = isStudent ? state.studentSelfieDataUrl : state.capturedSelfieDataUrl;
+    const isStreaming = Boolean(state.cameraStream);
+
+    if (isStreaming) {
+      videoEl?.classList.remove('hidden');
+      previewEl?.classList.add('hidden');
+      placeholderEl?.classList.add('hidden');
+      switchBtn?.classList.remove('hidden');
+      if (startBtn) {
+        startBtn.className =
+          'w-full py-3 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all flex items-center justify-center gap-2';
+        startBtn.innerHTML = `
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          <span class="whitespace-nowrap">Tutup Kamera</span>
+        `;
+      }
+    } else {
+      videoEl?.classList.add('hidden');
+      switchBtn?.classList.add('hidden');
+      if (currentDataUrl && previewEl) {
+        previewEl.src = currentDataUrl;
+        previewEl.classList.remove('hidden');
+        placeholderEl?.classList.add('hidden');
+      } else {
+        previewEl?.classList.add('hidden');
+        placeholderEl?.classList.remove('hidden');
+      }
+      if (startBtn) {
+        startBtn.className =
+          'w-full py-3 px-3.5 rounded-xl bg-brand-indigo hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs shadow-indigo-600/20 transition-all flex items-center justify-center gap-2';
+        startBtn.innerHTML = `
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="whitespace-nowrap">Buka Kamera</span>
+        `;
+      }
+    }
+  }
+
+  async function startCameraStream(mode = 'coach') {
+    const isStudent = mode === 'student';
+    const videoEl = document.getElementById(isStudent ? 'student-live-camera-video' : 'live-camera-video');
+    if (!videoEl) return;
+
+    stopCameraStream();
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Perangkat tidak mendukung kamera browser.');
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: state.cameraFacingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+      state.cameraStream = stream;
+      videoEl.srcObject = stream;
+      videoEl.style.transform = state.cameraFacingMode === 'user' ? 'scaleX(-1)' : 'none';
+      await videoEl.play();
+      updateCameraControlsUI(mode);
+    } catch (err) {
+      updateCameraControlsUI(mode);
+      showToast('Kamera browser tidak tersedia/diblokir. Gunakan kamera bawaan HP di bawah.', 'warning');
+    }
+  }
+
+  async function toggleCamera(mode = 'coach') {
+    if (state.cameraStream) {
+      stopCameraStream();
+      updateCameraControlsUI(mode);
+    } else {
+      await startCameraStream(mode);
+    }
+  }
+
+  async function flipCamera(mode = 'coach') {
+    state.cameraFacingMode = state.cameraFacingMode === 'user' ? 'environment' : 'user';
+    await startCameraStream(mode);
+  }
+
+  function drawWatermarkOnCanvas(sourceEl, sourceWidth, sourceHeight, lines) {
+    // Batasi dimensi & kualitas JPEG agar ukuran Base64 tetap aman di bawah batas 1 MiB dokumen Firestore
+    const maxWidth = 640;
+    const scale = sourceWidth > maxWidth ? maxWidth / sourceWidth : 1;
+    const w = Math.round(sourceWidth * scale);
+    const h = Math.round(sourceHeight * scale);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+
+    if (state.cameraStream && state.cameraFacingMode === 'user' && sourceEl.tagName === 'VIDEO') {
+      ctx.save();
+      ctx.translate(w, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(sourceEl, 0, 0, w, h);
+      ctx.restore();
+    } else {
+      ctx.drawImage(sourceEl, 0, 0, w, h);
+    }
+
+    const barHeight = Math.max(76, Math.round(h * 0.24));
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.80)';
+    ctx.fillRect(0, h - barHeight, w, barHeight);
+
+    ctx.fillStyle = '#FFFFFF';
+    const baseFont = Math.max(10, Math.round(w * 0.02));
+    ctx.font = `bold ${baseFont}px Poppins, sans-serif`;
+
+    lines.forEach((line, idx) => {
+      if (idx > 0) ctx.font = `500 ${Math.max(9, baseFont - 1)}px Poppins, sans-serif`;
+      ctx.fillText(line, 12, h - barHeight + 20 + idx * (baseFont + 5));
+    });
+
+    let dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+    if (dataUrl.length > MAX_PHOTO_CHARS) {
+      dataUrl = canvas.toDataURL('image/jpeg', 0.45);
+    }
+    return dataUrl;
+  }
+
+  function buildWatermarkLines(mode = 'coach', actionLabel = 'CHECK-IN') {
+    const user = state.currentUser || {};
+    const nowStr = `${formatDateIndo(getTodayISO())} • ${getCurrentTimeHM()} WIB`;
+    if (mode === 'student') {
+      return [
+        `SMK ISLAM AL-AMIN • BUKTI KEHADIRAN SISWA (${user.ekskulNama || 'Ekskul'})`,
+        `Oleh: ${user.nama || '-'} | Waktu: ${nowStr}`
+      ];
+    }
+    const gpsText = state.coachGps
+      ? `${state.coachGps.latitude.toFixed(6)}, ${state.coachGps.longitude.toFixed(6)} (${state.coachGps.jarakMeter}m • ±${state.coachGps.akurasiMeter}m)`
+      : 'GPS Belum Dikunci';
+    return [
+      `SMK ISLAM AL-AMIN • ${actionLabel} EKSKUL ${(user.ekskulNama || '').toUpperCase()}`,
+      `Pelatih: ${user.nama || '-'} | ${nowStr}`,
+      `Lokasi GPS: ${gpsText}`
+    ];
+  }
+
+  function captureFromStreamOrFallback(mode = 'coach', actionLabel = 'CHECK-IN') {
+    const isStudent = mode === 'student';
+    const videoEl = document.getElementById(isStudent ? 'student-live-camera-video' : 'live-camera-video');
+    if (state.cameraStream && videoEl && videoEl.videoWidth > 0) {
+      const dataUrl = drawWatermarkOnCanvas(
+        videoEl,
+        videoEl.videoWidth,
+        videoEl.videoHeight,
+        buildWatermarkLines(mode, actionLabel)
+      );
+      if (dataUrl.length > MAX_PHOTO_CHARS) {
+        showToast('Ukuran foto masih terlalu besar. Silakan ulangi pengambilan gambar.', 'error');
+        return;
+      }
+      if (isStudent) state.studentSelfieDataUrl = dataUrl;
+      else state.capturedSelfieDataUrl = dataUrl;
+      stopCameraStream();
+      updateCameraControlsUI(mode);
+      showToast('Foto selfie ber-watermark berhasil diambil!', 'success');
+    } else {
+      const inputId = isStudent ? 'student-native-camera-input' : 'native-camera-input';
+      document.getElementById(inputId)?.click();
+    }
+  }
+
+  function processNativeCameraFile(file, mode = 'coach', actionLabel = 'CHECK-IN') {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const dataUrl = drawWatermarkOnCanvas(img, img.width, img.height, buildWatermarkLines(mode, actionLabel));
+        if (dataUrl.length > MAX_PHOTO_CHARS) {
+          showToast('Ukuran foto melebihi batas penyimpanan. Gunakan resolusi lebih rendah.', 'error');
+          return;
+        }
+        if (mode === 'student') state.studentSelfieDataUrl = dataUrl;
+        else state.capturedSelfieDataUrl = dataUrl;
+        stopCameraStream();
+        updateCameraControlsUI(mode);
+        showToast('Foto selfie dari kamera HP berhasil dimuat!', 'success');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function getMenusForRole(role) {
+    if (role === 'admin') {
+      return [
+        { id: 'dashboard', label: 'Dashboard', short: 'Beranda', icon: 'home' },
+        { id: 'pengesahan', label: 'Validasi & Pengesahan', short: 'Validasi', icon: 'check' },
+        { id: 'penilaian', label: 'Rekap Nilai Ekskul', short: 'Nilai', icon: 'award' },
+        { id: 'master', label: 'Master & GPS Sekolah', short: 'Master', icon: 'settings' }
+      ];
+    }
+    if (role === 'pelatih') {
+      return [
+        { id: 'dashboard', label: 'Dashboard', short: 'Beranda', icon: 'home' },
+        { id: 'absensi_pelatih', label: 'Absensi GPS & Selfie', short: 'Absen GPS', icon: 'camera' },
+        { id: 'siswa_ekskul', label: 'Data Siswa Ekskul', short: 'Siswa', icon: 'users' },
+        { id: 'penilaian', label: 'Penilaian Siswa', short: 'Nilai', icon: 'award' }
+      ];
+    }
+    return [
+      { id: 'dashboard', label: 'Dashboard', short: 'Beranda', icon: 'home' },
+      { id: 'absensi_siswa', label: 'Konfirmasi & Presensi', short: 'Konfirmasi', icon: 'check' },
+      { id: 'siswa_ekskul', label: 'Data Anggota Ekskul', short: 'Anggota', icon: 'users' }
+    ];
+  }
+
+  function getMenuIconSVG(name) {
+    const icons = {
+      home: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+      camera: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>`,
+      check: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+      users: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+      award: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>`,
+      settings: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>`
+    };
+    return icons[name] || icons.home;
+  }
+
+  function renderNavigation() {
+    const user = state.currentUser;
+    if (!user) return;
+    const menus = getMenusForRole(user.role);
+    if (!menus.some((m) => m.id === state.activeMenu)) state.activeMenu = menus[0].id;
+
+    const desktopNav = document.getElementById('desktop-nav-list');
+    if (desktopNav) {
+      desktopNav.innerHTML = menus
+        .map((m) => {
+          const active = m.id === state.activeMenu;
+          return `
+            <button type="button" data-nav-id="${m.id}"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all ${
+                active ? 'bg-brand-indigo text-white shadow-md shadow-indigo-600/20' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+              }">
+              ${getMenuIconSVG(m.icon)}
+              <span class="truncate">${escapeHTML(m.label)}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    const mobileNav = document.getElementById('mobile-nav-list');
+    if (mobileNav) {
+      mobileNav.style.gridTemplateColumns = `repeat(${menus.length}, minmax(0, 1fr))`;
+      mobileNav.innerHTML = menus
+        .map((m) => {
+          const active = m.id === state.activeMenu;
+          return `
+            <button type="button" data-nav-id="${m.id}"
+              class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[10px] font-bold transition-all ${
+                active ? 'bg-indigo-50 text-brand-indigo' : 'text-slate-500 hover:text-slate-800'
+              }">
+              ${getMenuIconSVG(m.icon)}
+              <span class="mt-1 truncate max-w-full">${escapeHTML(m.short)}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-nav-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopCameraStream();
+        state.activeMenu = btn.dataset.navId;
+        saveSession();
+        renderAppShell();
+      });
+    });
+  }
+
+  function buildDashboardHTML() {
+    const user = state.currentUser;
+    const isAdmin = user.role === 'admin';
+    const relevantAttendances = isAdmin ? state.attendances : state.attendances.filter((a) => a.ekskulId === user.ekskulId);
+    const relevantStudents = isAdmin
+      ? state.students.filter((s) => s.aktif !== false)
+      : state.students.filter((s) => s.ekskulId === user.ekskulId && s.aktif !== false);
+
+    const disahkanCount = relevantAttendances.filter((a) => a.statusPengesahan === 'Disahkan').length;
+    const menungguCount = relevantAttendances.filter((a) => a.statusPengesahan === 'Menunggu').length;
+
+    return `
+      <div class="space-y-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 p-2 flex items-center justify-center shrink-0">
+              ${getSchoolLogoHTML('w-full h-full')}
+            </div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-brand-indigo text-[10px] font-bold uppercase">
+                ${user.role === 'admin' ? 'Waka Kesiswaan' : user.role === 'pelatih' ? 'Pelatih Ekskul' : 'Ketua Siswa Ekskul'}
+              </span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+                Selamat Datang, ${escapeHTML(user.nama)}
+              </h2>
+              <p class="text-xs text-slate-500">
+                ${isAdmin ? 'Pantau seluruh aktivitas ekstrakurikuler SMK Islam Al-Amin' : `Cabang Ekstrakurikuler: ${escapeHTML(user.ekskulNama || '-')}`}
+              </p>
+            </div>
+          </div>
+          ${
+            user.role === 'pelatih'
+              ? `<button type="button" onclick="window.navigateTo('absensi_pelatih')"
+                  class="w-full sm:w-auto py-3 px-4 rounded-2xl bg-brand-indigo hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                  ${getMenuIconSVG('camera')}
+                  <span>Buka Absensi GPS</span>
+                </button>`
+              : user.role === 'siswa'
+              ? `<button type="button" onclick="window.navigateTo('absensi_siswa')"
+                  class="w-full sm:w-auto py-3 px-4 rounded-2xl bg-brand-coral hover:bg-orange-600 text-white text-xs font-bold shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                  ${getMenuIconSVG('check')}
+                  <span>Konfirmasi Latihan</span>
+                </button>`
+              : `<button type="button" onclick="window.navigateTo('pengesahan')"
+                  class="w-full sm:w-auto py-3 px-4 rounded-2xl bg-brand-indigo hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                  ${getMenuIconSVG('check')}
+                  <span>Validasi Absensi (${menungguCount})</span>
+                </button>`
+          }
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 tabular-nums">
+          <div class="rounded-3xl p-5 bg-indigo-50/90 border border-indigo-100 space-y-1">
+            <p class="text-xs font-bold text-brand-indigo">Total Sesi Latihan</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">${relevantAttendances.length}</p>
+            <p class="text-[11px] text-slate-500">Tercatat di sistem</p>
+          </div>
+          <div class="rounded-3xl p-5 bg-brand-sage border border-emerald-200/70 space-y-1">
+            <p class="text-xs font-bold text-brand-emerald">Sesi Disahkan</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">${disahkanCount}</p>
+            <p class="text-[11px] text-slate-500">${menungguCount} sesi menunggu validasi</p>
+          </div>
+          <div class="rounded-3xl p-5 bg-brand-peach border border-orange-200/70 space-y-1">
+            <p class="text-xs font-bold text-brand-coral">Anggota Siswa Aktif</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">${relevantStudents.length}</p>
+            <p class="text-[11px] text-slate-500">Terdaftar pada cabang ekskul</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Aktivitas Latihan Terbaru</h3>
+            <span class="text-[11px] font-semibold text-slate-400">${formatDateIndo(getTodayISO())}</span>
+          </div>
+          ${
+            relevantAttendances.length === 0
+              ? `<p class="text-xs text-slate-500 py-6 text-center">Belum ada catatan sesi latihan.</p>`
+              : `<div class="space-y-2.5">
+                  ${relevantAttendances
+                    .slice(0, 6)
+                    .map(
+                      (att) => `
+                      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="space-y-0.5 min-w-0">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-extrabold text-slate-900">${escapeHTML(att.ekskulNama)}</span>
+                            <span class="text-[11px] text-slate-500">• ${formatDateIndo(att.tanggal)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              att.statusPengesahan === 'Disahkan'
+                                ? 'bg-emerald-100 text-brand-emerald'
+                                : att.statusPengesahan === 'Ditolak'
+                                ? 'bg-rose-100 text-rose-700'
+                                : 'bg-amber-100 text-amber-800'
+                            }">${escapeHTML(att.statusPengesahan)}</span>
+                          </div>
+                          <p class="text-[11px] text-slate-600 truncate">Pelatih: ${escapeHTML(att.pelatihNama)} • Materi: ${escapeHTML(att.materiLatihan || '-')}</p>
+                        </div>
+                        <div class="text-[11px] font-semibold text-slate-600 tabular-nums shrink-0">
+                          In: <span class="text-slate-900 font-bold">${escapeHTML(att.jamCheckIn || '-')}</span> • Out: <span class="text-slate-900 font-bold">${escapeHTML(att.jamCheckOut || 'Aktif')}</span>
+                        </div>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function buildAbsensiPelatihHTML() {
+    const user = state.currentUser;
+    const today = getTodayISO();
+    const todayAttendance = state.attendances.find((a) => a.ekskulId === user.ekskulId && a.tanggal === today);
+    const isCheckedIn = Boolean(todayAttendance && todayAttendance.jamCheckIn && !todayAttendance.jamCheckOut);
+    const isCompletedToday = Boolean(todayAttendance && todayAttendance.jamCheckIn && todayAttendance.jamCheckOut);
+
+    if (isCompletedToday) {
+      return `
+        <div class="space-y-5">
+          <div class="glass-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center gap-3 text-emerald-900">
+              <div class="w-12 h-12 rounded-2xl bg-brand-emerald text-white flex items-center justify-center shrink-0">
+                ${getMenuIconSVG('check')}
+              </div>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Absensi Latihan Hari Ini Selesai</h2>
+                <p class="text-xs text-slate-600">
+                  Check-In: <strong>${escapeHTML(todayAttendance.jamCheckIn)} WIB</strong> • Check-Out: <strong>${escapeHTML(todayAttendance.jamCheckOut)} WIB</strong>
+                </p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs space-y-1.5">
+              <p><strong>Materi Latihan:</strong> ${escapeHTML(todayAttendance.materiLatihan || '-')}</p>
+              <p><strong>Konfirmasi Ketua Siswa:</strong> ${escapeHTML(todayAttendance.konfirmasiSiswa || 'Menunggu')}</p>
+              <p><strong>Status Pengesahan Kesiswaan:</strong> ${escapeHTML(todayAttendance.statusPengesahan || 'Menunggu')}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const gps = state.coachGps;
+    const maxRadius = state.schoolGps.radiusMeter || 100;
+    const isInsideRadius = gps ? gps.jarakMeter <= maxRadius : false;
+
+    const statusBadgeClass = !gps
+      ? 'bg-amber-50 text-amber-700 border-amber-200'
+      : isInsideRadius
+      ? 'bg-emerald-50 text-brand-emerald border-emerald-200'
+      : 'bg-rose-50 text-rose-700 border-rose-200';
+    const statusBadgeText = !gps ? 'GPS Belum Dikunci' : isInsideRadius ? 'Dalam Radius Sekolah' : 'Di Luar Radius';
+
+    return `
+      <div class="space-y-5">
+        ${
+          isCheckedIn
+            ? `<div class="p-4 rounded-3xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3">
+                <div class="text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-brand-indigo text-white text-[10px] font-bold">SEDANG BERLANGSUNG</span>
+                  <p class="font-extrabold text-slate-900 mt-1">Check-In Tercatat Pukul ${escapeHTML(todayAttendance.jamCheckIn)} WIB</p>
+                  <p class="text-slate-600">Kunci ulang GPS dan ambil foto selfie penutupan saat sesi latihan selesai.</p>
+                </div>
+              </div>`
+            : ''
+        }
+
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-brand-indigo text-[10px] font-extrabold tracking-wide">
+                LANGKAH 1 • VALIDASI LOKASI
+              </span>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
+                Kunci Titik &amp; Akurasi GPS Sekolah
+              </h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold border whitespace-nowrap ${statusBadgeClass}">
+              ${statusBadgeText}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 text-xs tabular-nums">
+            <div class="space-y-0.5">
+              <span class="text-[11px] text-slate-400 block">Koordinat Anda</span>
+              <span class="font-bold text-slate-800 font-mono text-[11px]">
+                ${gps ? `${gps.latitude.toFixed(6)}, ${gps.longitude.toFixed(6)}` : 'Belum terdeteksi'}
+              </span>
+            </div>
+            <div class="space-y-0.5">
+              <span class="text-[11px] text-slate-400 block">Jarak ke Sekolah</span>
+              <span class="font-extrabold ${gps ? (isInsideRadius ? 'text-brand-emerald' : 'text-rose-600') : 'text-slate-800'}">
+                ${gps ? `${gps.jarakMeter} meter (Maks ${maxRadius}m)` : '-'}
+              </span>
+            </div>
+            <div class="space-y-0.5">
+              <span class="text-[11px] text-slate-400 block">Akurasi Sinyal GPS</span>
+              <span class="font-bold text-slate-800">${gps ? `± ${gps.akurasiMeter} meter` : '-'}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 ${IS_PREVIEW ? 'sm:grid-cols-2' : ''} gap-2.5">
+            <button type="button" id="btn-refresh-gps"
+              class="bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white rounded-xl py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+              <span>Perbarui Lokasi GPS</span>
+            </button>
+
+            ${
+              IS_PREVIEW
+                ? `<button type="button" id="btn-simulate-gps"
+                    class="bg-indigo-50 hover:bg-indigo-100 active:scale-[0.99] text-brand-indigo border border-indigo-200 rounded-xl py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span>Simulasi GPS Sekolah</span>
+                  </button>`
+                : ''
+            }
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-brand-emerald text-[10px] font-extrabold tracking-wide">
+              LANGKAH 2 • DOKUMENTASI SELFIE
+            </span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
+              ${isCheckedIn ? 'Ambil Foto Selfie Penutupan (Check-Out)' : 'Ambil Foto Selfie Kehadiran (Check-In)'}
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Foto otomatis diberi watermark waktu, nama pelatih, cabang ekskul, dan koordinat GPS.
+            </p>
+          </div>
+
+          <div class="relative w-full aspect-[4/3] sm:aspect-video max-h-72 rounded-2xl overflow-hidden bg-slate-900 border border-slate-300">
+            <video id="live-camera-video" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover hidden"></video>
+            <img id="captured-photo-preview" src="${state.capturedSelfieDataUrl || ''}" alt="Hasil Selfie"
+              class="absolute inset-0 w-full h-full object-cover ${state.capturedSelfieDataUrl ? '' : 'hidden'}" />
+
+            <button type="button" id="btn-switch-camera" title="Putar Kamera"
+              class="hidden absolute top-3 right-3 z-20 p-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-900 text-white backdrop-blur-xs border border-white/20 shadow-lg transition-all active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+
+            <div id="camera-placeholder-text" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center select-none ${state.capturedSelfieDataUrl ? 'hidden' : ''}">
+              <div class="w-12 h-12 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white mb-2.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-white">Kamera Belum Aktif</p>
+              <p class="text-[11px] sm:text-xs text-slate-300 max-w-[240px] mt-1 leading-relaxed">
+                Ketuk tombol <span class="font-semibold text-white">Buka Kamera</span> di bawah untuk mengambil foto selfie langsung.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btn-start-camera"
+                class="w-full py-3 px-3.5 rounded-xl bg-brand-indigo hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span class="whitespace-nowrap">Buka Kamera</span>
+              </button>
+
+              <button type="button" id="btn-capture-photo"
+                class="w-full py-3 px-3.5 rounded-xl bg-brand-emerald hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <span class="whitespace-nowrap">Selfie</span>
+              </button>
+            </div>
+
+            <div class="flex justify-center pt-0.5">
+              <label for="native-camera-input"
+                class="cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-brand-indigo transition-colors py-1 px-2.5 rounded-lg">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="7" y="2" width="10" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+                <span>Gunakan Kamera Bawaan HP</span>
+              </label>
+              <input type="file" id="native-camera-input" accept="image/*" capture="user" class="hidden" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-1">
+            <label for="coach-materi-input" class="block text-xs sm:text-sm font-bold text-slate-800">
+              Materi / Agenda Latihan Hari Ini:
+            </label>
+            <textarea id="coach-materi-input" rows="2" placeholder="Tuliskan materi latihan ekskul hari ini..."
+              class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/15 px-4 py-3 text-xs sm:text-sm text-slate-800 transition-all focus:outline-none">${escapeHTML(todayAttendance?.materiLatihan || '')}</textarea>
+          </div>
+
+          ${
+            isCheckedIn
+              ? `<button type="button" id="btn-submit-coach-attendance" data-action="checkout"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-brand-coral hover:bg-orange-600 active:scale-[0.99] text-white text-sm font-bold shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Check-Out Selesai Latihan</span>
+                </button>`
+              : `<button type="button" id="btn-submit-coach-attendance" data-action="checkin"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-brand-emerald hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Check-In Hadir Sekarang</span>
+                </button>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function bindAbsensiPelatihEvents() {
+    const user = state.currentUser;
+    const today = getTodayISO();
+    const todayAttendance = state.attendances.find((a) => a.ekskulId === user.ekskulId && a.tanggal === today);
+    const isCheckedIn = Boolean(todayAttendance && todayAttendance.jamCheckIn && !todayAttendance.jamCheckOut);
+    const actionLabel = isCheckedIn ? 'CHECK-OUT' : 'CHECK-IN';
+
+    document.getElementById('btn-refresh-gps')?.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showToast('Browser tidak mendukung Geolocation GPS.', 'error');
+        return;
+      }
+      showToast('Mendeteksi titik koordinat GPS Anda...', 'info');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude, accuracy } = pos.coords;
+          const jarakMeter = computeHaversineMeters(latitude, longitude, state.schoolGps.latitude, state.schoolGps.longitude);
+          state.coachGps = { latitude, longitude, akurasiMeter: Math.round(accuracy || 12), jarakMeter };
+          renderAppShell();
+          showToast(`GPS terkunci (${jarakMeter}m dari sekolah).`, 'success');
+        },
+        () => showToast('Gagal mengakses GPS. Pastikan izin lokasi diaktifkan.', 'error'),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    document.getElementById('btn-simulate-gps')?.addEventListener('click', () => {
+      state.coachGps = {
+        latitude: state.schoolGps.latitude + 0.00012,
+        longitude: state.schoolGps.longitude - 0.00008,
+        akurasiMeter: 9,
+        jarakMeter: 16
+      };
+      renderAppShell();
+      showToast('Simulasi GPS valid dalam radius sekolah (16m) aktif!', 'success');
+    });
+
+    document.getElementById('btn-start-camera')?.addEventListener('click', () => toggleCamera('coach'));
+    document.getElementById('btn-switch-camera')?.addEventListener('click', () => flipCamera('coach'));
+    document.getElementById('btn-capture-photo')?.addEventListener('click', () => captureFromStreamOrFallback('coach', actionLabel));
+    document.getElementById('native-camera-input')?.addEventListener('change', (e) => processNativeCameraFile(e.target.files?.[0], 'coach', actionLabel));
+
+    document.getElementById('btn-submit-coach-attendance')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const action = btn.dataset.action;
+      const materi = document.getElementById('coach-materi-input')?.value.trim() || '';
+
+      if (!state.coachGps) {
+        showToast('Silakan kunci lokasi GPS terlebih dahulu pada Langkah 1.', 'warning');
+        return;
+      }
+      if (state.coachGps.jarakMeter > state.schoolGps.radiusMeter) {
+        showToast(`Posisi Anda (${state.coachGps.jarakMeter}m) berada di luar radius ${state.schoolGps.radiusMeter}m sekolah.`, 'error');
+        return;
+      }
+      if (!state.capturedSelfieDataUrl) {
+        showToast('Silakan ambil foto selfie kehadiran terlebih dahulu.', 'warning');
+        return;
+      }
+      if (!materi) {
+        showToast('Tuliskan materi atau agenda latihan hari ini.', 'warning');
+        return;
+      }
+
+      const nowTime = getCurrentTimeHM();
+      const ekskulStudents = state.students.filter((s) => s.ekskulId === user.ekskulId && s.aktif !== false);
+      btn.disabled = true;
+
+      try {
+        if (action === 'checkin') {
+          const newRecord = {
+            id: `att-${today}_${user.ekskulId}`,
+            tanggal: today,
+            ekskulId: user.ekskulId,
+            ekskulNama: user.ekskulNama,
+            pelatihUsername: user.username,
+            pelatihNama: user.nama,
+            jamCheckIn: nowTime,
+            jamCheckOut: '',
+            jarakMeter: state.coachGps.jarakMeter,
+            akurasiMeter: state.coachGps.akurasiMeter,
+            koordinat: `${state.coachGps.latitude.toFixed(6)}, ${state.coachGps.longitude.toFixed(6)}`,
+            fotoCheckIn: state.capturedSelfieDataUrl,
+            fotoCheckOut: '',
+            fotoBuktiSiswa: '',
+            materiLatihan: materi,
+            konfirmasiSiswa: 'Menunggu',
+            konfirmasiOleh: '',
+            catatanSiswa: '',
+            absensiSiswa: ekskulStudents.map((st) => ({
+              studentId: st.id,
+              nis: st.nis,
+              namaSiswa: st.namaSiswa,
+              kelas: st.kelas,
+              status: 'Hadir',
+              keterangan: ''
+            })),
+            statusPengesahan: 'Menunggu',
+            catatanKesiswaan: ''
+          };
+          await persistDoc('attendances', newRecord.id, newRecord);
+          state.attendances.unshift(newRecord);
+          state.capturedSelfieDataUrl = '';
+          state.coachGps = null;
+          showToast(`Check-In berhasil dicatat pukul ${nowTime} WIB!`, 'success');
+        } else if (todayAttendance) {
+          // Hanya kirim field Check-Out agar sesuai pembatasan affectedKeys di firestore.rules
+          const checkoutPatch = {
+            jamCheckOut: nowTime,
+            fotoCheckOut: state.capturedSelfieDataUrl,
+            materiLatihan: materi
+          };
+          await persistDoc('attendances', todayAttendance.id, checkoutPatch, true);
+          Object.assign(todayAttendance, checkoutPatch);
+          state.capturedSelfieDataUrl = '';
+          state.coachGps = null;
+          showToast(`Check-Out selesai latihan berhasil dicatat pukul ${nowTime} WIB!`, 'success');
+        }
+        renderAppShell();
+      } catch (_) {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  function buildAbsensiSiswaHTML() {
+    const user = state.currentUser;
+    const today = getTodayISO();
+    const todayAtt = state.attendances.find((a) => a.ekskulId === user.ekskulId && a.tanggal === today);
+    const ekskulStudents = state.students.filter((s) => s.ekskulId === user.ekskulId && s.aktif !== false);
+
+    if (!todayAtt) {
+      return `
+        <div class="glass-card rounded-3xl p-8 text-center space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 mx-auto flex items-center justify-center">
+            ${getMenuIconSVG('camera')}
+          </div>
+          <h2 class="text-base font-extrabold text-slate-900">Pelatih Belum Melakukan Check-In Hari Ini</h2>
+          <p class="text-xs text-slate-500 max-w-md mx-auto">
+            Formulir konfirmasi ketua siswa dan presensi anggota ekskul <strong>${escapeHTML(user.ekskulNama)}</strong> terbuka otomatis setelah pelatih Check-In GPS.
+          </p>
+        </div>
+      `;
+    }
+
+    const existingMap = new Map((todayAtt.absensiSiswa || []).map((r) => [r.studentId, r]));
+    const memberRows = [...(todayAtt.absensiSiswa || [])];
+    ekskulStudents.forEach((s) => {
+      if (!existingMap.has(s.id)) {
+        memberRows.push({
+          studentId: s.id,
+          nis: s.nis,
+          namaSiswa: s.namaSiswa,
+          kelas: s.kelas,
+          status: 'Hadir',
+          keterangan: ''
+        });
+      }
+    });
+
+    return `
+      <div class="space-y-5">
+        <div class="glass-card rounded-3xl p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-brand-indigo text-[10px] font-bold">
+              SESI LATIHAN HARI INI • ${formatDateIndo(today)}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+              todayAtt.konfirmasiSiswa === 'Hadir' ? 'bg-emerald-100 text-brand-emerald' : 'bg-amber-100 text-amber-800'
+            }">
+              Status Konfirmasi: ${escapeHTML(todayAtt.konfirmasiSiswa || 'Menunggu')}
+            </span>
+          </div>
+          <h2 class="text-base font-extrabold text-slate-900">
+            ${escapeHTML(todayAtt.ekskulNama)} • Pelatih: ${escapeHTML(todayAtt.pelatihNama)}
+          </h2>
+          <p class="text-xs text-slate-600">
+            Jam Check-In: <strong>${escapeHTML(todayAtt.jamCheckIn)} WIB</strong> • Materi: ${escapeHTML(todayAtt.materiLatihan)}
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">1. Foto Selfie Bukti Kegiatan Latihan</h3>
+            <p class="text-xs text-slate-500">Ambil foto bersama pelatih atau di lokasi kegiatan ekskul berlangsung.</p>
+          </div>
+
+          <div class="relative w-full aspect-[4/3] sm:aspect-video max-h-72 rounded-2xl overflow-hidden bg-slate-900 border border-slate-300">
+            <video id="student-live-camera-video" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover hidden"></video>
+            <img id="student-photo-preview" src="${state.studentSelfieDataUrl || todayAtt.fotoBuktiSiswa || ''}" alt="Bukti Siswa"
+              class="absolute inset-0 w-full h-full object-cover ${state.studentSelfieDataUrl || todayAtt.fotoBuktiSiswa ? '' : 'hidden'}" />
+
+            <button type="button" id="btn-student-switch-camera" title="Putar Kamera"
+              class="hidden absolute top-3 right-3 z-20 p-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-900 text-white backdrop-blur-xs border border-white/20 shadow-lg transition-all active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+
+            <div id="student-camera-placeholder" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center select-none ${state.studentSelfieDataUrl || todayAtt.fotoBuktiSiswa ? 'hidden' : ''}">
+              <div class="w-12 h-12 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white mb-2.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-white">Kamera Belum Aktif</p>
+              <p class="text-[11px] sm:text-xs text-slate-300 max-w-[240px] mt-1 leading-relaxed">
+                Ketuk tombol <span class="font-semibold text-white">Buka Kamera</span> di bawah untuk mengambil foto selfie langsung.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btn-student-start-camera"
+                class="w-full py-3 px-3.5 rounded-xl bg-brand-indigo hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span class="whitespace-nowrap">Buka Kamera</span>
+              </button>
+
+              <button type="button" id="btn-student-capture-photo"
+                class="w-full py-3 px-3.5 rounded-xl bg-brand-emerald hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <span class="whitespace-nowrap">Selfie</span>
+              </button>
+            </div>
+
+            <div class="flex justify-center pt-0.5">
+              <label for="student-native-camera-input"
+                class="cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-brand-indigo transition-colors py-1 px-2.5 rounded-lg">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="7" y="2" width="10" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+                <span>Gunakan Kamera Bawaan HP</span>
+              </label>
+              <input type="file" id="student-native-camera-input" accept="image/*" capture="user" class="hidden" />
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">2. Presensi Kehadiran Anggota (${memberRows.length} Siswa)</h3>
+          <div class="space-y-2.5">
+            ${memberRows
+              .map(
+                (m) => `
+                <div class="student-att-item p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  data-student-id="${m.studentId}" data-nis="${escapeHTML(m.nis)}" data-name="${escapeHTML(m.namaSiswa)}" data-kelas="${escapeHTML(m.kelas)}">
+                  <div>
+                    <p class="text-xs font-extrabold text-slate-900">${escapeHTML(m.namaSiswa)}</p>
+                    <p class="text-[11px] text-slate-500">${escapeHTML(m.kelas)} • NIS: ${escapeHTML(m.nis)}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <select class="student-att-status px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800">
+                      <option value="Hadir" ${m.status === 'Hadir' ? 'selected' : ''}>Hadir</option>
+                      <option value="Izin" ${m.status === 'Izin' ? 'selected' : ''}>Izin</option>
+                      <option value="Sakit" ${m.status === 'Sakit' ? 'selected' : ''}>Sakit</option>
+                      <option value="Alpa" ${m.status === 'Alpa' || m.status === 'Alfa' ? 'selected' : ''}>Alpa</option>
+                    </select>
+                    <input type="text" placeholder="Keterangan" value="${escapeHTML(m.keterangan || '')}"
+                      class="student-att-note px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs w-32 sm:w-40" />
+                  </div>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <div>
+            <label for="student-confirm-note" class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Ketua Siswa</label>
+            <textarea id="student-confirm-note" rows="2" placeholder="Contoh: Pelatih hadir tepat waktu dan latihan berjalan lancar."
+              class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white px-4 py-3 text-xs focus:outline-none focus:border-brand-indigo">${escapeHTML(todayAtt.catatanSiswa || '')}</textarea>
+          </div>
+
+          <button type="button" id="btn-submit-student-confirm"
+            class="w-full py-3.5 px-5 rounded-2xl bg-brand-indigo hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-bold shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+            ${getMenuIconSVG('check')}
+            <span>Kirim Konfirmasi &amp; Presensi Anggota</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindAbsensiSiswaEvents() {
+    const user = state.currentUser;
+    const today = getTodayISO();
+    const todayAtt = state.attendances.find((a) => a.ekskulId === user.ekskulId && a.tanggal === today);
+    if (!todayAtt) return;
+
+    document.getElementById('btn-student-start-camera')?.addEventListener('click', () => toggleCamera('student'));
+    document.getElementById('btn-student-switch-camera')?.addEventListener('click', () => flipCamera('student'));
+    document.getElementById('btn-student-capture-photo')?.addEventListener('click', () => captureFromStreamOrFallback('student', 'BUKTI SISWA'));
+    document.getElementById('student-native-camera-input')?.addEventListener('change', (e) => processNativeCameraFile(e.target.files?.[0], 'student', 'BUKTI SISWA'));
+
+    document.getElementById('btn-submit-student-confirm')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const photo = state.studentSelfieDataUrl || todayAtt.fotoBuktiSiswa;
+      if (!photo) {
+        showToast('Ambil foto selfie bukti latihan terlebih dahulu.', 'warning');
+        return;
+      }
+      const rows = Array.from(document.querySelectorAll('.student-att-item')).map((el) => ({
+        studentId: el.dataset.studentId,
+        nis: el.dataset.nis,
+        namaSiswa: el.dataset.name,
+        kelas: el.dataset.kelas,
+        status: el.querySelector('.student-att-status')?.value || 'Hadir',
+        keterangan: el.querySelector('.student-att-note')?.value.trim() || ''
+      }));
+
+      // Hanya kirim field konfirmasi siswa agar sesuai pembatasan affectedKeys di firestore.rules
+      const studentPatch = {
+        fotoBuktiSiswa: photo,
+        absensiSiswa: rows,
+        konfirmasiSiswa: 'Hadir',
+        konfirmasiOleh: user.nama,
+        catatanSiswa: document.getElementById('student-confirm-note')?.value.trim() || ''
+      };
+
+      btn.disabled = true;
+      try {
+        await persistDoc('attendances', todayAtt.id, studentPatch, true);
+        Object.assign(todayAtt, studentPatch);
+        state.studentSelfieDataUrl = '';
+        showToast('Konfirmasi kehadiran pelatih dan presensi siswa berhasil dikirim!', 'success');
+        renderAppShell();
+      } catch (_) {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  function getFilteredBranchStudents(user) {
+    const q = (state.studentSearchQuery || '').toLowerCase();
+    const allBranchStudents = state.students.filter((s) => s.ekskulId === user.ekskulId && s.aktif !== false);
+    const filteredList = allBranchStudents.filter(
+      (s) => !q || s.namaSiswa.toLowerCase().includes(q) || s.nis.toLowerCase().includes(q) || s.kelas.toLowerCase().includes(q)
+    );
+    return { allBranchStudents, filteredList };
+  }
+
+  function buildStudentListRowsHTML(filteredList) {
+    if (filteredList.length === 0) {
+      return `<p class="text-xs text-slate-500 text-center py-6">Tidak ada anggota yang sesuai pencarian atau daftar masih kosong.</p>`;
+    }
+    return `
+      <div class="divide-y divide-slate-100">
+        ${filteredList
+          .map(
+            (s, idx) => `
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${idx + 1}. ${escapeHTML(s.namaSiswa)}</p>
+                <p class="text-[11px] text-slate-500">NIS: ${escapeHTML(s.nis)} • Kelas: ${escapeHTML(s.kelas)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-edit-std="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold">Edit</button>
+                <button type="button" data-del-std="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-semibold">Hapus</button>
+              </div>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  function buildSiswaEkskulHTML() {
+    const user = state.currentUser;
+    const { allBranchStudents, filteredList } = getFilteredBranchStudents(user);
+
+    return `
+      <div class="space-y-5">
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Data Anggota Ekskul ${escapeHTML(user.ekskulNama)}</h2>
+              <p class="text-xs text-slate-500">Tambah manual, import Excel (.xlsx/.csv), atau ekspor daftar anggota.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-dl-student-tpl"
+                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Template Excel</span>
+              </button>
+              <label for="inp-import-students-xlsx"
+                class="cursor-pointer px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-brand-indigo border border-indigo-200 text-xs font-semibold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>Import Excel</span>
+              </label>
+              <input type="file" id="inp-import-students-xlsx" accept=".xlsx,.xls,.csv" class="hidden" />
+              <button type="button" id="btn-exp-students-xlsx"
+                class="px-3 py-2 rounded-xl bg-brand-emerald hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Ekspor (.xlsx)</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="form-add-ekskul-student" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
+            <input type="text" id="new-std-nis" required placeholder="NIS Siswa" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium" />
+            <input type="text" id="new-std-name" required placeholder="Nama Lengkap Siswa" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium sm:col-span-2" />
+            <div class="flex gap-2">
+              <input type="text" id="new-std-kelas" required placeholder="Kelas (XI TKJ 1)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-indigo hover:bg-indigo-700 text-white text-xs font-bold shrink-0 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                <span>Tambah</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 id="ekskul-student-count" class="text-sm font-extrabold text-slate-900">Daftar Siswa Terdaftar (${filteredList.length} / ${allBranchStudents.length})</h3>
+            <div class="flex items-center gap-2">
+              <input type="text" id="search-ekskul-student" value="${escapeHTML(state.studentSearchQuery)}" placeholder="Cari nama / NIS / kelas..."
+                class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs w-full sm:w-52" />
+              ${
+                allBranchStudents.length > 0
+                  ? `<button type="button" id="btn-bulk-delete-students" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold shrink-0">
+                      Hapus Semua
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>
+          <div id="ekskul-student-list-box">${buildStudentListRowsHTML(filteredList)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindStudentRowActions() {
+    document.querySelectorAll('[data-edit-std]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const std = state.students.find((s) => s.id === btn.dataset.editStd);
+        if (!std) return;
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900">Edit Data Siswa</h3>
+            <div class="space-y-3 text-xs">
+              <div><label class="font-bold text-slate-700 block mb-1">NIS</label><input type="text" id="edit-std-nis" value="${escapeHTML(std.nis)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" /></div>
+              <div><label class="font-bold text-slate-700 block mb-1">Nama Lengkap</label><input type="text" id="edit-std-name" value="${escapeHTML(std.namaSiswa)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" /></div>
+              <div><label class="font-bold text-slate-700 block mb-1">Kelas</label><input type="text" id="edit-std-kelas" value="${escapeHTML(std.kelas)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" /></div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" id="btn-cancel-edit-std" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Batal</button>
+              <button type="button" id="btn-save-edit-std" class="px-4 py-2 rounded-xl bg-brand-indigo text-white text-xs font-bold">Simpan Perubahan</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('btn-cancel-edit-std')?.addEventListener('click', closeModal);
+        document.getElementById('btn-save-edit-std')?.addEventListener('click', async () => {
+          const updated = {
+            ...std,
+            nis: document.getElementById('edit-std-nis')?.value.trim() || std.nis,
+            namaSiswa: document.getElementById('edit-std-name')?.value.trim() || std.namaSiswa,
+            kelas: document.getElementById('edit-std-kelas')?.value.trim() || std.kelas
+          };
+          try {
+            await persistDoc('students', std.id, updated, true);
+            Object.assign(std, updated);
+            closeModal();
+            showToast('Data siswa berhasil diperbarui!', 'success');
+            renderAppShell();
+          } catch (_) {}
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-del-std]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.delStd;
+        try {
+          await removeDoc('students', id);
+          state.students = state.students.filter((s) => s.id !== id);
+          showToast('Siswa dihapus dari daftar anggota.', 'info');
+          renderAppShell();
+        } catch (_) {}
+      });
+    });
+  }
+
+  function bindSiswaEkskulEvents() {
+    const user = state.currentUser;
+
+    document.getElementById('search-ekskul-student')?.addEventListener('input', (e) => {
+      state.studentSearchQuery = e.target.value;
+      const { allBranchStudents, filteredList } = getFilteredBranchStudents(user);
+      const countEl = document.getElementById('ekskul-student-count');
+      const boxEl = document.getElementById('ekskul-student-list-box');
+      if (countEl) countEl.textContent = `Daftar Siswa Terdaftar (${filteredList.length} / ${allBranchStudents.length})`;
+      if (boxEl) {
+        boxEl.innerHTML = buildStudentListRowsHTML(filteredList);
+        bindStudentRowActions();
+      }
+    });
+
+    document.getElementById('form-add-ekskul-student')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nis = document.getElementById('new-std-nis')?.value.trim();
+      const namaSiswa = document.getElementById('new-std-name')?.value.trim();
+      const kelas = document.getElementById('new-std-kelas')?.value.trim();
+      if (!nis || !namaSiswa || !kelas) return;
+
+      const newObj = {
+        id: `std-${Date.now()}`,
+        nis,
+        namaSiswa,
+        kelas,
+        ekskulId: user.ekskulId,
+        ekskulNama: user.ekskulNama,
+        aktif: true
+      };
+      try {
+        await persistDoc('students', newObj.id, newObj);
+        state.students.push(newObj);
+        showToast('Anggota ekskul berhasil ditambahkan!', 'success');
+        renderAppShell();
+      } catch (_) {}
+    });
+
+    document.getElementById('btn-dl-student-tpl')?.addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') return;
+      const ws = XLSX.utils.aoa_to_sheet([
+        ['NIS', 'Nama Siswa', 'Kelas'],
+        ['2425201', 'Contoh Nama Siswa', 'XI TKJ 1']
+      ]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Template Siswa');
+      XLSX.writeFile(wb, `Template_Anggota_${(user.ekskulNama || 'Ekskul').replace(/\s+/g, '_')}.xlsx`);
+    });
+
+    document.getElementById('inp-import-students-xlsx')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || typeof XLSX === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const wb = XLSX.read(ev.target.result, { type: 'array' });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+          let added = 0;
+          for (const r of rows) {
+            const namaSiswa = String(r['Nama Siswa'] || r['Nama'] || '').trim();
+            const kelas = String(r['Kelas'] || '-').trim();
+            const nis = String(r['NIS'] || `2425${Math.floor(100 + Math.random() * 899)}`).trim();
+            if (!namaSiswa) continue;
+            const obj = {
+              id: `std-${Date.now()}-${added}`,
+              nis,
+              namaSiswa,
+              kelas,
+              ekskulId: user.ekskulId,
+              ekskulNama: user.ekskulNama,
+              aktif: true
+            };
+            await persistDoc('students', obj.id, obj);
+            state.students.push(obj);
+            added++;
+          }
+          showToast(`Berhasil mengimpor ${added} siswa anggota ekskul!`, 'success');
+          renderAppShell();
+        } catch (_) {}
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    document.getElementById('btn-exp-students-xlsx')?.addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') return;
+      const list = state.students.filter((s) => s.ekskulId === user.ekskulId && s.aktif !== false);
+      const ws = XLSX.utils.aoa_to_sheet([
+        ['No', 'NIS', 'Nama Siswa', 'Kelas', 'Ekstrakurikuler'],
+        ...list.map((s, i) => [i + 1, s.nis, s.namaSiswa, s.kelas, s.ekskulNama])
+      ]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Anggota Ekskul');
+      XLSX.writeFile(wb, `Data_Siswa_${(user.ekskulNama || 'Ekskul').replace(/\s+/g, '_')}.xlsx`);
+    });
+
+    bindStudentRowActions();
+
+    document.getElementById('btn-bulk-delete-students')?.addEventListener('click', async () => {
+      const toRemove = state.students.filter((s) => s.ekskulId === user.ekskulId);
+      try {
+        for (const s of toRemove) {
+          await removeDoc('students', s.id);
+        }
+        state.students = state.students.filter((s) => s.ekskulId !== user.ekskulId);
+        showToast('Seluruh anggota cabang ekskul berhasil dikosongkan.', 'info');
+        renderAppShell();
+      } catch (_) {}
+    });
+  }
+
+  function computeGradeStats(a1, a2, a3, a4) {
+    const raw = [a1, a2, a3, a4];
+    const hasScores = raw.some((v) => v !== '' && v !== null && v !== undefined && !Number.isNaN(parseFloat(v)));
+    if (!hasScores) {
+      return {
+        hasScores: false,
+        n1: '',
+        n2: '',
+        n3: '',
+        n4: '',
+        nilaiAngka: 0,
+        nilaiAngkaFormatted: '-',
+        nilaiHuruf: '-',
+        predikatLabel: ''
+      };
+    }
+
+    const clamp = (v) => Math.max(0, Math.min(100, parseFloat(v) || 0));
+    const n1 = clamp(a1);
+    const n2 = clamp(a2);
+    const n3 = clamp(a3);
+    const n4 = clamp(a4);
+    const avg = Math.round(((n1 + n2 + n3 + n4) / 4) * 100) / 100;
+    const nilaiAngkaFormatted = String(avg).replace('.', ',');
+
+    let nilaiHuruf = 'D';
+    let predikatLabel = 'Kurang';
+    if (avg >= 90) {
+      nilaiHuruf = 'A';
+      predikatLabel = 'Sangat Baik';
+    } else if (avg >= 80) {
+      nilaiHuruf = 'B';
+      predikatLabel = 'Baik';
+    } else if (avg >= 75) {
+      nilaiHuruf = 'C';
+      predikatLabel = 'Cukup';
+    }
+    return { hasScores: true, n1, n2, n3, n4, nilaiAngka: avg, nilaiAngkaFormatted, nilaiHuruf, predikatLabel };
+  }
+
+  function generateDefaultDeskripsi(ekskulNama, predikatLabel) {
+    if (!predikatLabel) return '';
+    const cabang = (ekskulNama || 'ekstrakurikuler').toLowerCase();
+    if (predikatLabel === 'Sangat Baik') return `Siswa/i mampu menguasai materi dan praktik dasar ${cabang} dengan sangat baik serta disiplin tinggi`;
+    if (predikatLabel === 'Baik') return `Siswa/i mampu menguasai materi dan praktik dasar ${cabang} dengan baik`;
+    if (predikatLabel === 'Cukup') return `Siswa/i cukup mampu mengikuti materi dasar ${cabang}, perlu peningkatan latihan mandiri`;
+    return `Siswa/i belum menguasai materi dasar ${cabang}, perlu bimbingan dan kehadiran lebih aktif`;
+  }
+
+  function buildGradeDocId(ekskulId, tahunPelajaran, semester, studentId) {
+    const safeTP = String(tahunPelajaran || '2026/2027').replace(/[^a-zA-Z0-9]/g, '-');
+    return `${ekskulId}_${safeTP}_${String(semester || 'GANJIL').toUpperCase()}_${studentId}`;
+  }
+
+  function buildPenilaianSiswaHTML() {
+    const user = state.currentUser;
+    const isAdmin = user.role === 'admin';
+
+    let activeEkskulId = user.ekskulId || '';
+    if (isAdmin) {
+      if (state.gradeFilterEkskul === 'ALL' || !state.ekskul.some((e) => e.id === state.gradeFilterEkskul)) {
+        activeEkskulId = state.ekskul[0]?.id || '';
+        state.gradeFilterEkskul = activeEkskulId || 'ALL';
+      } else {
+        activeEkskulId = state.gradeFilterEkskul;
+      }
+    }
+
+    const activeEkskulObj = state.ekskul.find((e) => e.id === activeEkskulId);
+    const activeEkskulNama = activeEkskulObj?.namaEkskul || user.ekskulNama || '-';
+    const activePelatihNama = isAdmin ? activeEkskulObj?.pelatihNama || '-' : user.nama || activeEkskulObj?.pelatihNama || '-';
+    const semester = state.gradeSemester || 'GANJIL';
+    const tahunPelajaran = state.gradeTahunPelajaran || '2026/2027';
+
+    const ekskulStudents = state.students.filter((s) => s.ekskulId === activeEkskulId && s.aktif !== false);
+    const rowsData = ekskulStudents.map((st, idx) => {
+      const docId = buildGradeDocId(activeEkskulId, tahunPelajaran, semester, st.id);
+      const existing = state.grades.find((g) => g.id === docId);
+      const stats = existing
+        ? computeGradeStats(existing.aspek1, existing.aspek2, existing.aspek3, existing.aspek4)
+        : computeGradeStats('', '', '', '');
+      return {
+        no: idx + 1,
+        id: docId,
+        studentId: st.id,
+        nis: st.nis,
+        namaSiswa: st.namaSiswa,
+        kelas: st.kelas,
+        aspek1: stats.n1,
+        aspek2: stats.n2,
+        aspek3: stats.n3,
+        aspek4: stats.n4,
+        nilaiAngka: stats.nilaiAngka,
+        nilaiAngkaFormatted: stats.nilaiAngkaFormatted,
+        nilaiHuruf: stats.nilaiHuruf,
+        deskripsi: existing?.deskripsi || ''
+      };
+    });
+
+    return `
+      <div class="space-y-5 no-print">
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-brand-indigo text-[10px] font-bold">
+                LAPORAN PENILAIAN EKSTRAKURIKULER
+              </span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+                DAFTAR NILAI EKSKUL • SMK ISLAM AL-AMIN
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <button type="button" id="btn-export-grade-xlsx"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Ekspor Excel (.xlsx)</span>
+              </button>
+              <button type="button" id="btn-print-grade-sheet"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition-all flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Cetak Daftar Nilai Resmi</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Ekstrakurikuler</label>
+              ${
+                isAdmin
+                  ? `<select id="grade-select-ekskul" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-slate-900 bg-white">
+                      ${state.ekskul.map((e) => `<option value="${e.id}" ${e.id === activeEkskulId ? 'selected' : ''}>${escapeHTML(e.namaEkskul)}</option>`).join('')}
+                    </select>`
+                  : `<div class="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-900 uppercase">${escapeHTML(activeEkskulNama)}</div>`
+              }
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Pembina / Pelatih</label>
+              <input type="text" id="grade-input-pelatih" value="${escapeHTML(activePelatihNama)}" ${isAdmin ? '' : 'readonly'}
+                class="w-full px-3.5 py-2.5 rounded-xl ${isAdmin ? 'bg-white' : 'bg-slate-100'} border border-slate-200 font-bold text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Semester</label>
+              <select id="grade-select-semester" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-slate-900 bg-white">
+                <option value="GANJIL" ${semester === 'GANJIL' ? 'selected' : ''}>GANJIL</option>
+                <option value="GENAP" ${semester === 'GENAP' ? 'selected' : ''}>GENAP</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Tahun Pelajaran</label>
+              <input type="text" id="grade-input-tp" value="${escapeHTML(tahunPelajaran)}"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-slate-900 bg-white tabular-nums" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 space-y-2.5">
+              <p class="text-[11px] font-extrabold text-emerald-900 uppercase tracking-wide">Opsi 1 • Input Cepat Excel</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btn-download-grade-template"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  <span>1. Unduh Template</span>
+                </button>
+                <label for="input-import-grade-excel"
+                  class="cursor-pointer py-2.5 px-3 rounded-xl bg-brand-emerald hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span>2. Import Nilai</span>
+                </label>
+                <input type="file" id="input-import-grade-excel" accept=".xlsx,.xls" class="hidden" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-2.5">
+              <p class="text-[11px] font-extrabold text-brand-indigo uppercase tracking-wide">Opsi 2 • Otomatis &amp; Acuan</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btn-auto-aspek1-absen"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-indigo-50 text-brand-indigo border border-indigo-200 text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  <span>Auto Aspek 1</span>
+                </button>
+                <button type="button" id="btn-toggle-rubrik"
+                  class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  <span>Panduan Rubrik</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="relative flex-1">
+              <span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </span>
+              <input type="text" id="input-bulk-deskripsi"
+                placeholder="Ketik deskripsi capaian massal untuk diterapkan ke semua siswa..."
+                class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-brand-indigo" />
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" id="btn-apply-bulk-deskripsi"
+                class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Terapkan Massal</span>
+              </button>
+              <button type="button" id="btn-auto-desc-predikat"
+                class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-brand-indigo border border-indigo-200 text-xs font-semibold">
+                Auto per Predikat (A/B/C/D)
+              </button>
+            </div>
+          </div>
+
+          <div id="rubrik-accordion-panel" class="hidden p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-[11px] space-y-2.5">
+            <p class="font-extrabold text-slate-900 uppercase">Kriteria Penilaian Ekstrakurikuler (Aspek 1–4):</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-slate-700">
+              <div class="p-3 rounded-xl bg-white border border-amber-100">
+                <p class="font-bold text-slate-900">1. Kehadiran</p>
+                <p>A (90–100): Hadir 95–100% • B (80–89): 85–94% • C (75–79): 75–84% • D (60–74): &lt;75%</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-amber-100">
+                <p class="font-bold text-slate-900">2. Kedisiplinan</p>
+                <p>A (90–100): Tepat waktu &amp; patuh tata tertib • B (80–89): Disiplin baik • C (75–79): Cukup disiplin • D (60–74): Kurang disiplin</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-amber-100">
+                <p class="font-bold text-slate-900">3. Keterampilan</p>
+                <p>A (90–100): Menguasai &amp; mampu membimbing • B (80–89): Mandiri • C (75–79): Perlu bimbingan • D (60–74): Belum menguasai</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-amber-100">
+                <p class="font-bold text-slate-900">4. Kerjasama &amp; Sikap</p>
+                <p>A (90–100): Leadership &amp; tanggung jawab penuh • B (80–89): Kerjasama baik • C (75–79): Kooperatif sedang • D (60–74): Kurang kooperatif</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Input Nilai Aspek 1–4 (${rowsData.length} Siswa)</h3>
+              <p class="text-[11px] text-slate-500">1: Kehadiran • 2: Kedisiplinan • 3: Keterampilan • 4: Kerjasama</p>
+            </div>
+            <button type="button" id="btn-save-all-grades"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-brand-indigo hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-bold shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2">
+              ${getMenuIconSVG('check')}
+              <span>Simpan Semua Nilai</span>
+            </button>
+          </div>
+
+          ${
+            rowsData.length === 0
+              ? `<p class="text-xs text-slate-500 text-center py-6">Belum ada siswa aktif pada ekskul ini. Anda dapat mengimpor dari Excel di atas.</p>`
+              : `
+                <div class="md:hidden space-y-3">
+                  ${rowsData
+                    .map(
+                      (r) => `
+                      <div class="grade-row-container p-4 rounded-2xl bg-white border border-slate-200 space-y-3"
+                        data-student-id="${r.studentId}" data-student-nis="${escapeHTML(r.nis)}"
+                        data-student-name="${escapeHTML(r.namaSiswa)}" data-student-kelas="${escapeHTML(r.kelas)}">
+                        <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
+                          <div class="min-w-0">
+                            <span class="text-[10px] font-bold text-brand-indigo">#${r.no} • ${escapeHTML(r.kelas)}</span>
+                            <h4 class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(r.namaSiswa)}</h4>
+                          </div>
+                          <div class="flex items-center gap-1.5 tabular-nums shrink-0">
+                            <span class="grade-display-angka px-2.5 py-1 rounded-xl bg-slate-100 text-slate-900 text-xs font-extrabold">${r.nilaiAngkaFormatted}</span>
+                            <span class="grade-display-huruf px-2.5 py-1 rounded-xl bg-indigo-100 text-brand-indigo text-xs font-extrabold">${r.nilaiHuruf}</span>
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 tabular-nums">
+                          ${[1, 2, 3, 4]
+                            .map(
+                              (num) => `
+                              <div>
+                                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">Aspek ${num}</label>
+                                <input type="number" min="0" max="100" placeholder="-" value="${r['aspek' + num]}" data-aspek="${num}"
+                                  class="grade-aspek-input w-full px-2 py-2 rounded-xl border border-slate-200 text-center text-xs font-bold" />
+                              </div>
+                            `
+                            )
+                            .join('')}
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-slate-500 mb-1">Deskripsi Capaian</label>
+                          <textarea rows="2" placeholder="Isi atau gunakan Auto per Predikat..." class="grade-deskripsi-input w-full px-3 py-2 rounded-xl border border-slate-200 text-[11px]">${escapeHTML(r.deskripsi)}</textarea>
+                        </div>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>
+
+                <div class="hidden md:block overflow-x-auto">
+                  <table class="w-full min-w-[760px] text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-700 border-y border-slate-200 text-[11px] font-extrabold uppercase">
+                        <th rowspan="2" class="py-2 px-2 text-center border-r border-slate-200 w-10">No</th>
+                        <th rowspan="2" class="py-2 px-3 border-r border-slate-200">Nama Siswa</th>
+                        <th rowspan="2" class="py-2 px-2 text-center border-r border-slate-200 w-24">Kelas</th>
+                        <th colspan="4" class="py-1 px-2 text-center border-r border-slate-200">Aspek Nilai (0–100)</th>
+                        <th colspan="2" class="py-1 px-2 text-center border-r border-slate-200">Nilai Akhir</th>
+                        <th rowspan="2" class="py-2 px-3 min-w-[240px]">Deskripsi Capaian</th>
+                      </tr>
+                      <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-[10px] font-bold">
+                        <th class="py-1 px-1 text-center border-r border-slate-200 w-14">1</th>
+                        <th class="py-1 px-1 text-center border-r border-slate-200 w-14">2</th>
+                        <th class="py-1 px-1 text-center border-r border-slate-200 w-14">3</th>
+                        <th class="py-1 px-1 text-center border-r border-slate-200 w-14">4</th>
+                        <th class="py-1 px-2 text-center border-r border-slate-200 w-16">Angka</th>
+                        <th class="py-1 px-2 text-center border-r border-slate-200 w-14">Huruf</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 tabular-nums">
+                      ${rowsData
+                        .map(
+                          (r) => `
+                          <tr class="grade-row-container hover:bg-slate-50/70"
+                            data-student-id="${r.studentId}" data-student-nis="${escapeHTML(r.nis)}"
+                            data-student-name="${escapeHTML(r.namaSiswa)}" data-student-kelas="${escapeHTML(r.kelas)}">
+                            <td class="py-2 px-2 text-center font-semibold text-slate-600 border-r border-slate-100">${r.no}</td>
+                            <td class="py-2 px-3 font-bold text-slate-900 border-r border-slate-100">${escapeHTML(r.namaSiswa)}</td>
+                            <td class="py-2 px-2 text-center text-slate-700 border-r border-slate-100">${escapeHTML(r.kelas)}</td>
+                            ${[1, 2, 3, 4]
+                              .map(
+                                (num) => `
+                                <td class="py-1.5 px-1 border-r border-slate-100">
+                                  <input type="number" min="0" max="100" placeholder="-" value="${r['aspek' + num]}" data-aspek="${num}"
+                                    class="grade-aspek-input w-12 mx-auto block px-1 py-1.5 rounded-lg border border-slate-200 text-center font-bold" />
+                                </td>
+                              `
+                              )
+                              .join('')}
+                            <td class="py-2 px-2 text-center font-extrabold text-slate-900 border-r border-slate-100">
+                              <span class="grade-display-angka">${r.nilaiAngkaFormatted}</span>
+                            </td>
+                            <td class="py-2 px-2 text-center border-r border-slate-100">
+                              <span class="grade-display-huruf inline-block px-2 py-0.5 rounded-lg font-extrabold bg-indigo-100 text-brand-indigo">${r.nilaiHuruf}</span>
+                            </td>
+                            <td class="py-1.5 px-2">
+                              <textarea rows="2" placeholder="Isi atau gunakan Auto per Predikat..." class="grade-deskripsi-input w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px]">${escapeHTML(r.deskripsi)}</textarea>
+                            </td>
+                          </tr>
+                        `
+                        )
+                        .join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `
+          }
+        </div>
+      </div>
+
+      <div id="official-grade-print-sheet" class="hidden print-only-sheet text-black bg-white p-2 text-[11px] leading-snug">
+        <div class="flex items-center justify-center gap-3 border-b-2 border-black pb-2 mb-3">
+          <div class="w-12 h-12 shrink-0">${getSchoolLogoHTML('w-full h-full')}</div>
+          <div class="text-center font-bold uppercase">
+            <div class="text-sm">DAFTAR NILAI EKSTRAKURIKULER</div>
+            <div class="text-sm">SMK ISLAM AL-AMIN</div>
+            <div class="text-xs">TAHUN PELAJARAN ${escapeHTML(tahunPelajaran)}</div>
+          </div>
+        </div>
+
+        <table class="w-full mb-3 text-[11px] font-bold">
+          <tr><td class="w-40 py-0.5">EKSTRAKURIKULER</td><td>: ${escapeHTML(activeEkskulNama.toUpperCase())}</td></tr>
+          <tr><td class="py-0.5">PEMBINA / PELATIH</td><td>: ${escapeHTML(activePelatihNama)}</td></tr>
+          <tr><td class="py-0.5">SEMESTER</td><td>: ${escapeHTML(semester.toUpperCase())}</td></tr>
+        </table>
+
+        <table class="w-full border-collapse border border-black text-[10px] mb-4">
+          <thead>
+            <tr class="bg-gray-200 font-bold text-center">
+              <th rowspan="2" class="border border-black px-1.5 py-1 w-8">No</th>
+              <th rowspan="2" class="border border-black px-2 py-1">Nama Siswa</th>
+              <th rowspan="2" class="border border-black px-2 py-1 w-20">Kelas</th>
+              <th colspan="4" class="border border-black px-1 py-1">Aspek Nilai</th>
+              <th colspan="2" class="border border-black px-1 py-1">Nilai</th>
+              <th rowspan="2" class="border border-black px-2 py-1">DESKRIPSI</th>
+            </tr>
+            <tr class="bg-gray-200 font-bold text-center">
+              <th class="border border-black px-1 py-0.5 w-8">1</th>
+              <th class="border border-black px-1 py-0.5 w-8">2</th>
+              <th class="border border-black px-1 py-0.5 w-8">3</th>
+              <th class="border border-black px-1 py-0.5 w-8">4</th>
+              <th class="border border-black px-1.5 py-0.5 w-12">Angka</th>
+              <th class="border border-black px-1 py-0.5 w-10">Huruf</th>
+            </tr>
+          </thead>
+          <tbody id="print-grade-tbody"></tbody>
+        </table>
+
+        <div class="text-[10px] space-y-1.5 leading-tight mb-6">
+          <div class="font-bold">Kriteria Penilaian (4 Aspek):</div>
+          <div>1. Kehadiran • 2. Kedisiplinan • 3. Keterampilan • 4. Kerjasama &amp; Sikap</div>
+          <div>Predikat: A (90–100: Sangat Baik) • B (80–89: Baik) • C (75–79: Cukup) • D (60–74: Kurang)</div>
+        </div>
+
+        <div class="grid grid-cols-2 text-center text-[11px] pt-2">
+          <div>
+            <div>Mengetahui,</div>
+            <div>Waka Kesiswaan SMK Islam Al-Amin</div>
+            <div class="h-16"></div>
+            <div class="font-bold underline">( ............................................ )</div>
+          </div>
+          <div>
+            <div>Cikarang Utara, ${formatDateIndo(getTodayISO())}</div>
+            <div>Pembina / Pelatih Ekstrakurikuler</div>
+            <div class="h-16"></div>
+            <div class="font-bold underline">${escapeHTML(activePelatihNama)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindPenilaianSiswaEvents() {
+    const user = state.currentUser;
+    const isAdmin = user.role === 'admin';
+    const activeEkskulId = isAdmin ? state.gradeFilterEkskul : user.ekskulId || '';
+    const activeEkskulObj = state.ekskul.find((e) => e.id === activeEkskulId);
+    const activeEkskulNama = activeEkskulObj?.namaEkskul || user.ekskulNama || '-';
+
+    document.getElementById('grade-select-ekskul')?.addEventListener('change', (e) => {
+      state.gradeFilterEkskul = e.target.value;
+      renderAppShell();
+    });
+    document.getElementById('grade-select-semester')?.addEventListener('change', (e) => {
+      state.gradeSemester = e.target.value;
+      renderAppShell();
+    });
+    document.getElementById('grade-input-tp')?.addEventListener('change', (e) => {
+      state.gradeTahunPelajaran = e.target.value.trim() || '2026/2027';
+      renderAppShell();
+    });
+    document.getElementById('btn-toggle-rubrik')?.addEventListener('click', () => {
+      document.getElementById('rubrik-accordion-panel')?.classList.toggle('hidden');
+    });
+
+    const getVisibleContainers = () => {
+      const isDesktop = window.innerWidth >= 768;
+      return Array.from(document.querySelectorAll('.grade-row-container')).filter((el) =>
+        isDesktop ? el.tagName === 'TR' : el.tagName === 'DIV'
+      );
+    };
+
+    const refreshRowCalc = (container) => {
+      const a1 = container.querySelector('.grade-aspek-input[data-aspek="1"]')?.value;
+      const a2 = container.querySelector('.grade-aspek-input[data-aspek="2"]')?.value;
+      const a3 = container.querySelector('.grade-aspek-input[data-aspek="3"]')?.value;
+      const a4 = container.querySelector('.grade-aspek-input[data-aspek="4"]')?.value;
+      const stats = computeGradeStats(a1, a2, a3, a4);
+      const sid = container.dataset.studentId;
+
+      document.querySelectorAll(`.grade-row-container[data-student-id="${sid}"]`).forEach((box) => {
+        if (stats.hasScores) {
+          box.querySelector('.grade-aspek-input[data-aspek="1"]').value = stats.n1;
+          box.querySelector('.grade-aspek-input[data-aspek="2"]').value = stats.n2;
+          box.querySelector('.grade-aspek-input[data-aspek="3"]').value = stats.n3;
+          box.querySelector('.grade-aspek-input[data-aspek="4"]').value = stats.n4;
+        }
+        const angkaEl = box.querySelector('.grade-display-angka');
+        const hurufEl = box.querySelector('.grade-display-huruf');
+        if (angkaEl) angkaEl.textContent = stats.nilaiAngkaFormatted;
+        if (hurufEl) hurufEl.textContent = stats.nilaiHuruf;
+      });
+    };
+
+    document.querySelectorAll('.grade-aspek-input').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const row = inp.closest('.grade-row-container');
+        if (row) refreshRowCalc(row);
+      });
+    });
+
+    document.querySelectorAll('.grade-deskripsi-input').forEach((ta) => {
+      ta.addEventListener('input', () => {
+        const sid = ta.closest('.grade-row-container')?.dataset.studentId;
+        document.querySelectorAll(`.grade-row-container[data-student-id="${sid}"] .grade-deskripsi-input`).forEach((other) => {
+          if (other !== ta) other.value = ta.value;
+        });
+      });
+    });
+
+    document.getElementById('btn-download-grade-template')?.addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') return;
+      const students = state.students.filter((s) => s.ekskulId === activeEkskulId && s.aktif !== false);
+      const rows =
+        students.length > 0
+          ? students.map((s, idx) => [idx + 1, s.nis, s.namaSiswa, s.kelas, 90, 90, 90, 90, ''])
+          : [[1, '2425301', 'Nama Siswa Contoh', 'XI TKJ 1', 90, 90, 90, 90, '']];
+      const ws = XLSX.utils.aoa_to_sheet([
+        ['No', 'NIS', 'Nama Siswa', 'Kelas', 'Aspek 1', 'Aspek 2', 'Aspek 3', 'Aspek 4', 'Deskripsi'],
+        ...rows
+      ]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Template Nilai');
+      XLSX.writeFile(wb, `Template_Nilai_${activeEkskulNama.replace(/\s+/g, '_')}.xlsx`);
+    });
+
+    document.getElementById('input-import-grade-excel')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || typeof XLSX === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const wb = XLSX.read(ev.target.result, { type: 'array' });
+          const jsonRows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+          const semester = document.getElementById('grade-select-semester')?.value || 'GANJIL';
+          const tp = document.getElementById('grade-input-tp')?.value.trim() || '2026/2027';
+          const pelatihNama = document.getElementById('grade-input-pelatih')?.value.trim() || user.nama;
+
+          let count = 0;
+          for (const r of jsonRows) {
+            const namaSiswa = String(r['Nama Siswa'] || r['Nama'] || '').trim();
+            if (!namaSiswa) continue;
+            const nis = String(r['NIS'] || `2425${Math.floor(100 + Math.random() * 899)}`).trim();
+            const kelas = String(r['Kelas'] || '-').trim();
+
+            let studentObj = state.students.find(
+              (s) => s.ekskulId === activeEkskulId && s.namaSiswa.toLowerCase() === namaSiswa.toLowerCase()
+            );
+            if (!studentObj) {
+              studentObj = {
+                id: `std-${Date.now()}-${count}`,
+                nis,
+                namaSiswa,
+                kelas,
+                ekskulId: activeEkskulId,
+                ekskulNama: activeEkskulNama,
+                aktif: true
+              };
+              await persistDoc('students', studentObj.id, studentObj);
+              state.students.push(studentObj);
+            }
+
+            const stats = computeGradeStats(r['Aspek 1'], r['Aspek 2'], r['Aspek 3'], r['Aspek 4']);
+            if (!stats.hasScores) continue;
+
+            const deskripsi =
+              String(r['Deskripsi'] || r['DESKRIPSI'] || '').trim() || generateDefaultDeskripsi(activeEkskulNama, stats.predikatLabel);
+            const gId = buildGradeDocId(activeEkskulId, tp, semester, studentObj.id);
+            const gradeDoc = {
+              id: gId,
+              ekskulId: activeEkskulId,
+              ekskulNama: activeEkskulNama,
+              pelatihNama,
+              semester,
+              tahunPelajaran: tp,
+              studentId: studentObj.id,
+              nis: studentObj.nis,
+              namaSiswa: studentObj.namaSiswa,
+              kelas: studentObj.kelas,
+              aspek1: stats.n1,
+              aspek2: stats.n2,
+              aspek3: stats.n3,
+              aspek4: stats.n4,
+              nilaiAngka: stats.nilaiAngka,
+              nilaiHuruf: stats.nilaiHuruf,
+              deskripsi
+            };
+            await persistDoc('grades', gId, gradeDoc);
+            const idx = state.grades.findIndex((g) => g.id === gId);
+            if (idx >= 0) state.grades[idx] = gradeDoc;
+            else state.grades.push(gradeDoc);
+            count++;
+          }
+          showToast(`Berhasil mengimpor dan menyimpan ${count} baris nilai siswa!`, 'success');
+          renderAppShell();
+        } catch (_) {}
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    document.getElementById('btn-auto-aspek1-absen')?.addEventListener('click', () => {
+      const atts = state.attendances.filter((a) => a.ekskulId === activeEkskulId);
+      getVisibleContainers().forEach((row) => {
+        const sid = row.dataset.studentId;
+        let total = 0;
+        let hadir = 0;
+        atts.forEach((a) => {
+          const rec = (a.absensiSiswa || []).find((s) => s.studentId === sid);
+          if (rec) {
+            total++;
+            if (rec.status === 'Hadir') hadir++;
+          }
+        });
+        const score = total > 0 ? Math.max(60, Math.round((hadir / total) * 100)) : 92;
+        const inp1 = row.querySelector('.grade-aspek-input[data-aspek="1"]');
+        if (inp1) inp1.value = score;
+        refreshRowCalc(row);
+      });
+      showToast('Aspek 1 dihitung otomatis dari rekap kehadiran!', 'success');
+    });
+
+    document.getElementById('btn-apply-bulk-deskripsi')?.addEventListener('click', () => {
+      const txt = document.getElementById('input-bulk-deskripsi')?.value.trim();
+      if (!txt) {
+        showToast('Isi teks deskripsi massal terlebih dahulu.', 'warning');
+        return;
+      }
+      document.querySelectorAll('.grade-deskripsi-input').forEach((ta) => (ta.value = txt));
+      showToast('Deskripsi massal diterapkan ke seluruh siswa!', 'success');
+    });
+
+    document.getElementById('btn-auto-desc-predikat')?.addEventListener('click', () => {
+      let applied = 0;
+      getVisibleContainers().forEach((row) => {
+        const sid = row.dataset.studentId;
+        const a1 = row.querySelector('.grade-aspek-input[data-aspek="1"]')?.value;
+        const a2 = row.querySelector('.grade-aspek-input[data-aspek="2"]')?.value;
+        const a3 = row.querySelector('.grade-aspek-input[data-aspek="3"]')?.value;
+        const a4 = row.querySelector('.grade-aspek-input[data-aspek="4"]')?.value;
+        const stats = computeGradeStats(a1, a2, a3, a4);
+        if (!stats.hasScores) return;
+        const desc = generateDefaultDeskripsi(activeEkskulNama, stats.predikatLabel);
+        document.querySelectorAll(`.grade-row-container[data-student-id="${sid}"] .grade-deskripsi-input`).forEach((ta) => {
+          ta.value = desc;
+        });
+        applied++;
+      });
+      if (applied === 0) {
+        showToast('Isi nilai aspek terlebih dahulu agar predikat dapat dihitung.', 'warning');
+      } else {
+        showToast('Deskripsi otomatis sesuai predikat (A/B/C/D) diterapkan!', 'success');
+      }
+    });
+
+    const collectPayload = (onlyScored = true) => {
+      const semester = document.getElementById('grade-select-semester')?.value || 'GANJIL';
+      const tahunPelajaran = document.getElementById('grade-input-tp')?.value.trim() || '2026/2027';
+      const pelatihNama = document.getElementById('grade-input-pelatih')?.value.trim() || user.nama;
+      const list = [];
+      getVisibleContainers().forEach((row, i) => {
+        const studentId = row.dataset.studentId;
+        const stats = computeGradeStats(
+          row.querySelector('.grade-aspek-input[data-aspek="1"]')?.value,
+          row.querySelector('.grade-aspek-input[data-aspek="2"]')?.value,
+          row.querySelector('.grade-aspek-input[data-aspek="3"]')?.value,
+          row.querySelector('.grade-aspek-input[data-aspek="4"]')?.value
+        );
+        if (onlyScored && !stats.hasScores) return;
+        const deskripsi = row.querySelector('.grade-deskripsi-input')?.value.trim() || '-';
+        const id = buildGradeDocId(activeEkskulId, tahunPelajaran, semester, studentId);
+        list.push({
+          no: i + 1,
+          id,
+          ekskulId: activeEkskulId,
+          ekskulNama: activeEkskulNama,
+          pelatihNama,
+          semester,
+          tahunPelajaran,
+          studentId,
+          nis: row.dataset.studentNis,
+          namaSiswa: row.dataset.studentName,
+          kelas: row.dataset.studentKelas,
+          aspek1: stats.hasScores ? stats.n1 : '-',
+          aspek2: stats.hasScores ? stats.n2 : '-',
+          aspek3: stats.hasScores ? stats.n3 : '-',
+          aspek4: stats.hasScores ? stats.n4 : '-',
+          nilaiAngka: stats.nilaiAngka,
+          nilaiAngkaFormatted: stats.nilaiAngkaFormatted,
+          nilaiHuruf: stats.nilaiHuruf,
+          deskripsi
+        });
+      });
+      return list;
+    };
+
+    document.getElementById('btn-save-all-grades')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const items = collectPayload(true);
+      if (items.length === 0) {
+        showToast('Isi minimal satu nilai siswa sebelum menyimpan.', 'warning');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        for (const item of items) {
+          const { no, nilaiAngkaFormatted, ...docPayload } = item;
+          await persistDoc('grades', item.id, docPayload);
+          const idx = state.grades.findIndex((g) => g.id === item.id);
+          if (idx >= 0) state.grades[idx] = docPayload;
+          else state.grades.push(docPayload);
+        }
+        showToast(`Berhasil menyimpan ${items.length} data nilai siswa!`, 'success');
+      } catch (_) {
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btn-print-grade-sheet')?.addEventListener('click', () => {
+      const items = collectPayload(false);
+      const tbody = document.getElementById('print-grade-tbody');
+      if (tbody) {
+        tbody.innerHTML = items
+          .map(
+            (r) => `
+            <tr>
+              <td class="border border-black px-1.5 py-1 text-center">${r.no}</td>
+              <td class="border border-black px-2 py-1">${escapeHTML(r.namaSiswa)}</td>
+              <td class="border border-black px-2 py-1 text-center">${escapeHTML(r.kelas)}</td>
+              <td class="border border-black px-1 py-1 text-center">${r.aspek1}</td>
+              <td class="border border-black px-1 py-1 text-center">${r.aspek2}</td>
+              <td class="border border-black px-1 py-1 text-center">${r.aspek3}</td>
+              <td class="border border-black px-1 py-1 text-center">${r.aspek4}</td>
+              <td class="border border-black px-1.5 py-1 text-center font-semibold">${r.nilaiAngkaFormatted}</td>
+              <td class="border border-black px-1 py-1 text-center font-bold">${r.nilaiHuruf}</td>
+              <td class="border border-black px-2 py-1">${escapeHTML(r.deskripsi)}</td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+      window.print();
+    });
+
+    document.getElementById('btn-export-grade-xlsx')?.addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') return;
+      const items = collectPayload(false);
+      const ws = XLSX.utils.aoa_to_sheet([
+        ['DAFTAR NILAI EKSTRAKURIKULER - SMK ISLAM AL-AMIN'],
+        [`Ekstrakurikuler: ${activeEkskulNama} | Semester: ${state.gradeSemester} | TP: ${state.gradeTahunPelajaran}`],
+        [],
+        ['No', 'Nama Siswa', 'Kelas', 'Aspek 1', 'Aspek 2', 'Aspek 3', 'Aspek 4', 'Nilai Angka', 'Nilai Huruf', 'Deskripsi'],
+        ...items.map((r) => [
+          r.no,
+          r.namaSiswa,
+          r.kelas,
+          r.aspek1,
+          r.aspek2,
+          r.aspek3,
+          r.aspek4,
+          r.nilaiHuruf === '-' ? '-' : r.nilaiAngka,
+          r.nilaiHuruf,
+          r.deskripsi
+        ])
+      ]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Daftar Nilai');
+      XLSX.writeFile(wb, `Daftar_Nilai_${activeEkskulNama.replace(/\s+/g, '_')}.xlsx`);
+    });
+  }
+
+  function buildPengesahanHTML() {
+    const filtered = state.attendances.filter((a) => {
+      const mEks = state.filterEkskul === 'ALL' || a.ekskulId === state.filterEkskul;
+      const mSts = state.filterStatus === 'ALL' || a.statusPengesahan === state.filterStatus;
+      return mEks && mSts;
+    });
+
+    return `
+      <div class="space-y-4">
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Validasi &amp; Pengesahan Absensi Ekskul</h2>
+              <p class="text-xs text-slate-500">Periksa bukti selfie GPS pelatih, konfirmasi ketua siswa, dan ekspor laporan.</p>
+            </div>
+            <button type="button" id="btn-export-rekap-xlsx"
+              class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Ekspor Rekap (.xlsx)</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <select id="filter-rekap-ekskul" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold">
+              <option value="ALL">Semua Cabang Ekskul</option>
+              ${state.ekskul.map((e) => `<option value="${e.id}" ${state.filterEkskul === e.id ? 'selected' : ''}>${escapeHTML(e.namaEkskul)}</option>`).join('')}
+            </select>
+            <select id="filter-rekap-status" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold">
+              <option value="ALL">Semua Status Pengesahan</option>
+              <option value="Menunggu" ${state.filterStatus === 'Menunggu' ? 'selected' : ''}>Menunggu</option>
+              <option value="Disahkan" ${state.filterStatus === 'Disahkan' ? 'selected' : ''}>Disahkan</option>
+              <option value="Ditolak" ${state.filterStatus === 'Ditolak' ? 'selected' : ''}>Ditolak</option>
+            </select>
+          </div>
+        </div>
+
+        ${
+          filtered.length === 0
+            ? `<div class="glass-card rounded-3xl p-8 text-center text-xs text-slate-500">Tidak ada data absensi sesuai filter.</div>`
+            : filtered
+                .map(
+                  (att) => `
+                  <div class="glass-card rounded-3xl p-5 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-brand-indigo text-[10px] font-bold">${escapeHTML(att.ekskulNama)}</span>
+                        <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHTML(att.pelatihNama)} • ${formatDateIndo(att.tanggal)}</h3>
+                      </div>
+                      <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                        att.statusPengesahan === 'Disahkan'
+                          ? 'bg-emerald-100 text-brand-emerald'
+                          : att.statusPengesahan === 'Ditolak'
+                          ? 'bg-rose-100 text-rose-700'
+                          : 'bg-amber-100 text-amber-800'
+                      }">${escapeHTML(att.statusPengesahan)}</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                      <div><span class="text-slate-400 block text-[10px]">Check-In / Out</span><strong>${escapeHTML(att.jamCheckIn)} - ${escapeHTML(att.jamCheckOut || 'Aktif')}</strong></div>
+                      <div><span class="text-slate-400 block text-[10px]">Radius GPS</span><strong>${att.jarakMeter}m (±${att.akurasiMeter}m)</strong></div>
+                      <div><span class="text-slate-400 block text-[10px]">Konfirmasi Siswa</span><strong>${escapeHTML(att.konfirmasiSiswa || 'Menunggu')}</strong></div>
+                    </div>
+
+                    <p class="text-xs text-slate-600"><strong>Materi:</strong> ${escapeHTML(att.materiLatihan || '-')}</p>
+
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      <button type="button" data-view-photos="${att.id}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5">
+                        ${getMenuIconSVG('camera')}
+                        <span>Preview Foto Bukti</span>
+                      </button>
+                      <button type="button" data-approve-att="${att.id}" class="px-4 py-2 rounded-xl bg-brand-emerald hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        ${getMenuIconSVG('check')}
+                        <span>Sahkan Sesi</span>
+                      </button>
+                      <button type="button" data-reject-att="${att.id}" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+                        Tolak
+                      </button>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')
+        }
+      </div>
+    `;
+  }
+
+  function bindPengesahanEvents() {
+    document.getElementById('filter-rekap-ekskul')?.addEventListener('change', (e) => {
+      state.filterEkskul = e.target.value;
+      renderAppShell();
+    });
+    document.getElementById('filter-rekap-status')?.addEventListener('change', (e) => {
+      state.filterStatus = e.target.value;
+      renderAppShell();
+    });
+
+    document.getElementById('btn-export-rekap-xlsx')?.addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') return;
+      const ws = XLSX.utils.aoa_to_sheet([
+        ['Tanggal', 'Ekstrakurikuler', 'Pelatih', 'Check-In', 'Check-Out', 'Jarak GPS (m)', 'Konfirmasi Siswa', 'Status Pengesahan', 'Materi'],
+        ...state.attendances.map((a) => [
+          a.tanggal,
+          a.ekskulNama,
+          a.pelatihNama,
+          a.jamCheckIn,
+          a.jamCheckOut || '-',
+          a.jarakMeter,
+          a.konfirmasiSiswa || 'Menunggu',
+          a.statusPengesahan,
+          a.materiLatihan || '-'
+        ])
+      ]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Rekap Absensi');
+      XLSX.writeFile(wb, `Rekap_Absensi_Ekskul_${getTodayISO()}.xlsx`);
+    });
+
+    document.querySelectorAll('[data-view-photos]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const att = state.attendances.find((a) => a.id === btn.dataset.viewPhotos);
+        if (!att) return;
+        openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900">Dokumentasi Selfie • ${escapeHTML(att.ekskulNama)}</h3>
+              <button type="button" id="btn-close-photo-modal" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold">Tutup</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="space-y-1">
+                <p class="font-bold text-slate-700">Selfie Check-In Pelatih</p>
+                ${att.fotoCheckIn ? `<img src="${att.fotoCheckIn}" alt="Selfie Check-In Pelatih" class="w-full rounded-xl border border-slate-200" />` : `<div class="p-6 rounded-xl bg-slate-100 text-center text-slate-400">Tidak ada lampiran foto</div>`}
+              </div>
+              <div class="space-y-1">
+                <p class="font-bold text-slate-700">Selfie Check-Out / Bukti Siswa</p>
+                ${att.fotoCheckOut || att.fotoBuktiSiswa ? `<img src="${att.fotoCheckOut || att.fotoBuktiSiswa}" alt="Selfie Check-Out atau Bukti Siswa" class="w-full rounded-xl border border-slate-200" />` : `<div class="p-6 rounded-xl bg-slate-100 text-center text-slate-400">Belum ada foto penutupan</div>`}
+              </div>
+            </div>
+          </div>
+        `);
+        document.getElementById('btn-close-photo-modal')?.addEventListener('click', closeModal);
+      });
+    });
+
+    document.querySelectorAll('[data-approve-att]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const att = state.attendances.find((a) => a.id === btn.dataset.approveAtt);
+        if (!att) return;
+        try {
+          await persistDoc('attendances', att.id, { statusPengesahan: 'Disahkan' }, true);
+          att.statusPengesahan = 'Disahkan';
+          showToast('Laporan sesi latihan resmi disahkan!', 'success');
+          renderAppShell();
+        } catch (_) {}
+      });
+    });
+
+    document.querySelectorAll('[data-reject-att]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const att = state.attendances.find((a) => a.id === btn.dataset.rejectAtt);
+        if (!att) return;
+        try {
+          await persistDoc('attendances', att.id, { statusPengesahan: 'Ditolak' }, true);
+          att.statusPengesahan = 'Ditolak';
+          showToast('Sesi latihan ditandai Ditolak.', 'warning');
+          renderAppShell();
+        } catch (_) {}
+      });
+    });
+  }
+
+  function buildMasterHTML() {
+    return `
+      <div class="space-y-5">
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <h2 class="text-base font-extrabold text-slate-900">1. Titik Koordinat &amp; Radius GPS Sekolah</h2>
+          <form id="form-school-gps" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Latitude Sekolah</label>
+              <input type="number" step="any" id="cfg-lat" value="${state.schoolGps.latitude}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Longitude Sekolah</label>
+              <input type="number" step="any" id="cfg-lng" value="${state.schoolGps.longitude}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Radius Maksimal (Meter)</label>
+              <input type="number" min="1" max="5000" id="cfg-rad" value="${state.schoolGps.radiusMeter}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold" />
+            </div>
+            <div class="sm:col-span-3 flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-indigo text-white text-xs font-bold">Simpan Titik GPS Sekolah</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-sm font-extrabold text-slate-900">2. Cabang Ekstrakurikuler &amp; Jadwal (${state.ekskul.length})</h3>
+          <form id="form-add-ekskul" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+            <input type="text" id="eks-name" required placeholder="Nama Ekskul (Futsal)" class="px-3.5 py-2.5 rounded-xl border border-slate-200" />
+            <input type="text" id="eks-day" required placeholder="Hari (Sabtu)" class="px-3.5 py-2.5 rounded-xl border border-slate-200" />
+            <input type="text" id="eks-coach" required placeholder="Nama Pelatih" class="px-3.5 py-2.5 rounded-xl border border-slate-200" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-bold">Tambah Ekskul</button>
+          </form>
+          <div class="divide-y divide-slate-100 text-xs">
+            ${state.ekskul
+              .map(
+                (e) => `
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div><strong>${escapeHTML(e.namaEkskul)}</strong> • Hari ${escapeHTML(e.hari)} (${escapeHTML(e.jamMulai)}-${escapeHTML(e.jamSelesai)}) • Pelatih: ${escapeHTML(e.pelatihNama)}</div>
+                  <button type="button" data-del-eks="${e.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold">Hapus</button>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-sm font-extrabold text-slate-900">3. Kelola Akun Pelatih &amp; Ketua Siswa (${state.users.length})</h3>
+          <form id="form-add-user" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
+            <input type="text" id="usr-nama" required placeholder="Nama Lengkap" class="px-3 py-2.5 rounded-xl border border-slate-200" />
+            <input type="text" id="usr-username" required placeholder="Username / Email" class="px-3 py-2.5 rounded-xl border border-slate-200" />
+            <input type="password" id="usr-pass" required placeholder="Password (min 6 karakter)" class="px-3 py-2.5 rounded-xl border border-slate-200" />
+            <select id="usr-role" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <option value="pelatih">Pelatih</option>
+              <option value="siswa">Ketua Siswa</option>
+              <option value="admin">Kesiswaan</option>
+            </select>
+            <select id="usr-ekskul" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white disabled:opacity-50">
+              ${state.ekskul.length === 0 ? `<option value="">-- Tambah ekskul dulu --</option>` : state.ekskul.map((e) => `<option value="${e.id}">${escapeHTML(e.namaEkskul)}</option>`).join('')}
+            </select>
+            <div class="sm:col-span-5 flex justify-end">
+              <button type="submit" id="btn-add-user-submit" class="px-5 py-2.5 rounded-xl bg-brand-indigo disabled:opacity-60 text-white font-bold">Tambah Akun</button>
+            </div>
+          </form>
+          <div class="divide-y divide-slate-100 text-xs">
+            ${state.users
+              .map(
+                (u) => `
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-slate-900">${escapeHTML(u.nama)} <span class="text-slate-400 font-normal">(@${escapeHTML(u.username)})</span></p>
+                    <p class="text-[11px] text-slate-500 uppercase">Peran: ${escapeHTML(u.role)} • Ekskul: ${escapeHTML(u.ekskulNama || '-')}</p>
+                  </div>
+                  ${u.role !== 'admin' ? `<button type="button" data-del-usr="${u.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold">Hapus</button>` : ''}
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">4. Master Data Siswa Semua Cabang (${state.students.length} Siswa)</h3>
+          <div class="divide-y divide-slate-100 text-xs max-h-64 overflow-y-auto">
+            ${state.students
+              .map(
+                (s, i) => `
+                <div class="py-2 flex items-center justify-between">
+                  <span><strong>${i + 1}. ${escapeHTML(s.namaSiswa)}</strong> (${escapeHTML(s.kelas)} • NIS: ${escapeHTML(s.nis)})</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-brand-indigo text-[10px] font-bold">${escapeHTML(s.ekskulNama)}</span>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindMasterEvents() {
+    document.getElementById('form-school-gps')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nextGps = {
+        ...state.schoolGps,
+        latitude: parseFloat(document.getElementById('cfg-lat').value) || state.schoolGps.latitude,
+        longitude: parseFloat(document.getElementById('cfg-lng').value) || state.schoolGps.longitude,
+        radiusMeter: Math.max(1, Math.min(5000, parseInt(document.getElementById('cfg-rad').value, 10) || 100))
+      };
+      try {
+        await persistDoc('settings', 'schoolGps', nextGps, true);
+        state.schoolGps = nextGps;
+        showToast('Konfigurasi GPS sekolah berhasil disimpan!', 'success');
+      } catch (_) {}
+    });
+
+    document.getElementById('form-add-ekskul')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newEks = {
+        id: `eks-${Date.now()}`,
+        namaEkskul: document.getElementById('eks-name').value.trim(),
+        hari: document.getElementById('eks-day').value.trim(),
+        jamMulai: '15:00',
+        jamSelesai: '17:00',
+        pelatihNama: document.getElementById('eks-coach').value.trim()
+      };
+      try {
+        await persistDoc('ekskul', newEks.id, newEks);
+        state.ekskul.push(newEks);
+        showToast('Cabang ekstrakurikuler ditambahkan!', 'success');
+        renderAppShell();
+      } catch (_) {}
+    });
+
+    document.querySelectorAll('[data-del-eks]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.delEks;
+        try {
+          await removeDoc('ekskul', id);
+          state.ekskul = state.ekskul.filter((x) => x.id !== id);
+          showToast('Cabang ekskul dihapus.', 'info');
+          renderAppShell();
+        } catch (_) {}
+      });
+    });
+
+    const roleSelect = document.getElementById('usr-role');
+    const eksSelect = document.getElementById('usr-ekskul');
+    roleSelect?.addEventListener('change', () => {
+      if (eksSelect) eksSelect.disabled = roleSelect.value === 'admin';
+    });
+
+    document.getElementById('form-add-user')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('usr-nama').value.trim();
+      const username = document.getElementById('usr-username').value.trim();
+      const password = document.getElementById('usr-pass').value.trim();
+      const role = document.getElementById('usr-role').value;
+      const eksId = role === 'admin' ? '' : document.getElementById('usr-ekskul').value;
+      const eksObj = state.ekskul.find((x) => x.id === eksId);
+
+      if (role !== 'admin' && !eksId) {
+        showToast('Tambahkan cabang ekstrakurikuler terlebih dahulu.', 'warning');
+        return;
+      }
+      if (!IS_PREVIEW && password.length < 6) {
+        showToast('Kata sandi minimal 6 karakter untuk Firebase Authentication.', 'warning');
+        return;
+      }
+
+      const submitBtn = document.getElementById('btn-add-user-submit');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        let uid = `usr-${Date.now()}`;
+        const email = toAuthEmail(username);
+
+        if (!IS_PREVIEW) {
+          // Gunakan instance Firebase sekunder agar sesi Admin utama tidak terkeluarkan saat mendaftarkan user baru
+          const secApp =
+            fbAppMod.getApps().find((a) => a.name === 'userProvisioner') ||
+            fbAppMod.initializeApp(FIREBASE_CONFIG, 'userProvisioner');
+          const secAuth = fbAuthMod.getAuth(secApp);
+          const cred = await fbAuthMod.createUserWithEmailAndPassword(secAuth, email, password);
+          uid = cred.user.uid;
+          await fbAuthMod.signOut(secAuth);
+        }
+
+        const profileDoc = {
+          id: uid,
+          nama,
+          username,
+          email,
+          role,
+          ekskulId: eksId,
+          ekskulNama: role === 'admin' ? 'Semua Ekskul' : eksObj?.namaEkskul || '-',
+          aktif: true
+        };
+        if (IS_PREVIEW) profileDoc.password = password;
+
+        await persistDoc('users', uid, profileDoc);
+        state.users.push(profileDoc);
+        showToast('Akun pengguna baru berhasil dibuat!', 'success');
+        renderAppShell();
+      } catch (err) {
+        showToast(`Gagal membuat akun: ${err.code || err.message}`, 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    document.querySelectorAll('[data-del-usr]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.delUsr;
+        try {
+          await removeDoc('users', id);
+          state.users = state.users.filter((x) => x.id !== id);
+          showToast('Profil akun dihapus dari Firestore.', 'info');
+          renderAppShell();
+        } catch (_) {}
+      });
+    });
+  }
+
+  function renderDesktopRightPanel() {
+    const container = document.getElementById('right-panel-content');
+    if (!container) return;
+    const today = getTodayISO();
+    const dayName = getIndonesianDayName(today);
+    const todaySchedules = state.ekskul.filter((e) => (e.hari || '').toLowerCase() === dayName.toLowerCase());
+    const disahkan = state.attendances.filter((a) => a.statusPengesahan === 'Disahkan').length;
+    const menunggu = state.attendances.filter((a) => a.statusPengesahan === 'Menunggu').length;
+
+    container.innerHTML = `
+      <div class="p-4 rounded-3xl bg-slate-50 border border-slate-200/80 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-brand-indigo uppercase">Kalender Kegiatan</span>
+          <span class="text-[11px] font-bold text-slate-500">${dayName}</span>
+        </div>
+        <p class="text-sm font-extrabold text-slate-900">${formatDateIndo(today)}</p>
+        <input type="date" id="right-calendar-picker" value="${state.calendarSelectedDate}"
+          class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800" />
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Jadwal Ekskul Hari Ini</h4>
+        ${
+          todaySchedules.length === 0
+            ? `<p class="text-xs text-slate-400 p-3 rounded-2xl bg-slate-50">Tidak ada jadwal reguler hari ini.</p>`
+            : todaySchedules
+                .map(
+                  (s) => `
+                  <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-1">
+                    <p class="text-xs font-extrabold text-brand-indigo">${escapeHTML(s.namaEkskul)}</p>
+                    <p class="text-[11px] text-slate-700 font-semibold">${escapeHTML(s.jamMulai || '-')} – ${escapeHTML(s.jamSelesai || '-')} WIB</p>
+                    <p class="text-[11px] text-slate-500">Pelatih: ${escapeHTML(s.pelatihNama)}</p>
+                  </div>
+                `
+                )
+                .join('')
+        }
+      </div>
+
+      <div class="p-4 rounded-3xl bg-emerald-50/70 border border-emerald-200/80 space-y-2 text-xs">
+        <h4 class="font-extrabold text-slate-900">Ringkasan Validasi</h4>
+        <div class="flex justify-between"><span>Disahkan Kesiswaan</span><strong class="text-brand-emerald">${disahkan} Sesi</strong></div>
+        <div class="flex justify-between"><span>Menunggu Pengesahan</span><strong class="text-amber-700">${menunggu} Sesi</strong></div>
+        <div class="flex justify-between"><span>Radius GPS Sekolah</span><strong>${state.schoolGps.radiusMeter} Meter</strong></div>
+      </div>
+    `;
+
+    document.getElementById('right-calendar-picker')?.addEventListener('change', (e) => {
+      state.calendarSelectedDate = e.target.value;
+    });
+  }
+
+  window.navigateTo = function (menuId) {
+    stopCameraStream();
+    state.activeMenu = menuId;
+    saveSession();
+    renderAppShell();
+  };
+
+  function renderAppShell() {
+    const loginView = document.getElementById('login-view');
+    const mainView = document.getElementById('main-app-view');
+
+    if (!state.currentUser) {
+      loginView?.classList.remove('hidden');
+      mainView?.classList.add('hidden');
+      document.getElementById('login-logo-box').innerHTML = getSchoolLogoHTML('w-full h-full');
+      if (IS_PREVIEW) {
+        document.getElementById('login-preview-bar')?.classList.remove('hidden');
+        document.getElementById('preview-quick-login-box')?.classList.remove('hidden');
+      }
+      return;
+    }
+
+    loginView?.classList.add('hidden');
+    mainView?.classList.remove('hidden');
+
+    const user = state.currentUser;
+    document.getElementById('sidebar-logo-box').innerHTML = getSchoolLogoHTML('w-full h-full');
+    document.getElementById('mobile-header-logo-box').innerHTML = getSchoolLogoHTML('w-full h-full');
+    document.getElementById('sidebar-user-name').textContent = user.nama;
+    document.getElementById('sidebar-role-badge').textContent =
+      user.role === 'admin' ? 'KESISWAAN' : user.role === 'pelatih' ? 'PELATIH' : 'KETUA SISWA';
+    document.getElementById('sidebar-ekskul-tag').textContent = user.ekskulNama || 'Semua Ekskul';
+
+    if (IS_PREVIEW) document.getElementById('header-preview-pill')?.classList.remove('hidden');
+
+    renderNavigation();
+    renderDesktopRightPanel();
+
+    const activeMenuObj = getMenusForRole(user.role).find((m) => m.id === state.activeMenu);
+    document.getElementById('page-header-title').textContent = activeMenuObj?.label || 'Dashboard Monitoring';
+    document.getElementById('page-header-subtitle').textContent = `${user.ekskulNama || 'SMK Islam Al-Amin'} • ${formatDateIndo(getTodayISO())}`;
+
+    const contentBox = document.getElementById('page-content-container');
+    if (!contentBox) return;
+
+    if (state.isLoading) {
+      contentBox.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-xs font-semibold text-slate-500">Memuat data dari server...</div>`;
+      return;
+    }
+    if (state.loadError) {
+      contentBox.innerHTML = `<div class="glass-card rounded-3xl p-6 text-center text-xs font-semibold text-rose-600">${escapeHTML(state.loadError)}</div>`;
+      return;
+    }
+
+    switch (state.activeMenu) {
+      case 'absensi_pelatih':
+        contentBox.innerHTML = buildAbsensiPelatihHTML();
+        bindAbsensiPelatihEvents();
+        break;
+      case 'absensi_siswa':
+        contentBox.innerHTML = buildAbsensiSiswaHTML();
+        bindAbsensiSiswaEvents();
+        break;
+      case 'siswa_ekskul':
+        contentBox.innerHTML = buildSiswaEkskulHTML();
+        bindSiswaEkskulEvents();
+        break;
+      case 'penilaian':
+        contentBox.innerHTML = buildPenilaianSiswaHTML();
+        bindPenilaianSiswaEvents();
+        break;
+      case 'pengesahan':
+        contentBox.innerHTML = buildPengesahanHTML();
+        bindPengesahanEvents();
+        break;
+      case 'master':
+        contentBox.innerHTML = buildMasterHTML();
+        bindMasterEvents();
+        break;
+      default:
+        contentBox.innerHTML = buildDashboardHTML();
+        break;
+    }
+  }
+
+  async function performLogout() {
+    stopCameraStream();
+    if (!IS_PREVIEW && fbAuth && fbAuthMod) {
+      try {
+        await fbAuthMod.signOut(fbAuth);
+      } catch (_) {}
+    }
+    state.currentUser = null;
+    state.coachGps = null;
+    state.capturedSelfieDataUrl = '';
+    state.studentSelfieDataUrl = '';
+    state.activeMenu = 'dashboard';
+    saveSession();
+    renderAppShell();
+    showToast('Anda telah keluar dari sistem.', 'info');
+  }
+
+  document.getElementById('login-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const uname = document.getElementById('login-username')?.value.trim();
+    const pass = document.getElementById('login-password')?.value.trim();
+
+    if (IS_PREVIEW) {
+      const found = state.users.find(
+        (u) => u.username.toLowerCase() === (uname || '').toLowerCase() && u.password === pass && u.aktif !== false
+      );
+      if (!found) {
+        showToast('Username atau kata sandi tidak sesuai.', 'error');
+        return;
+      }
+      state.currentUser = found;
+      state.activeMenu = found.role === 'pelatih' ? 'absensi_pelatih' : 'dashboard';
+      saveSession();
+      renderAppShell();
+      showToast(`Selamat datang, ${found.nama}!`, 'success');
+      return;
+    }
+
+    if (!fbAuth || !fbAuthMod || !fbDb || !fbMod) {
+      showToast('Koneksi Firebase belum siap. Periksa FIREBASE_CONFIG.', 'error');
+      return;
+    }
+
+    const submitBtn = document.getElementById('btn-login-submit');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const cred = await fbAuthMod.signInWithEmailAndPassword(fbAuth, toAuthEmail(uname), pass);
+      const userSnap = await fbMod.getDoc(fbMod.doc(fbDb, 'users', cred.user.uid));
+      if (!userSnap.exists()) {
+        await fbAuthMod.signOut(fbAuth);
+        showToast('Profil akun tidak ditemukan di koleksi users Firestore.', 'error');
+        return;
+      }
+      const profile = { id: userSnap.id, ...userSnap.data() };
+      if (profile.aktif === false) {
+        await fbAuthMod.signOut(fbAuth);
+        showToast('Akun Anda sedang dinonaktifkan.', 'error');
+        return;
+      }
+      state.currentUser = profile;
+      state.activeMenu = profile.role === 'pelatih' ? 'absensi_pelatih' : 'dashboard';
+      saveSession();
+      renderAppShell();
+      await loadFirestoreData(profile);
+      renderAppShell();
+      showToast(`Selamat datang, ${profile.nama}!`, 'success');
+    } catch (err) {
+      showToast(`Login gagal: ${err.code || err.message}`, 'error');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  document.querySelectorAll('[data-quick-role]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!IS_PREVIEW) return;
+      const role = btn.dataset.quickRole;
+      const found = state.users.find((u) => u.role === role);
+      if (!found) return;
+      const uInp = document.getElementById('login-username');
+      const pInp = document.getElementById('login-password');
+      if (uInp) uInp.value = found.username;
+      if (pInp) pInp.value = found.password;
+      state.currentUser = found;
+      state.activeMenu = role === 'pelatih' ? 'absensi_pelatih' : role === 'siswa' ? 'absensi_siswa' : 'dashboard';
+      saveSession();
+      renderAppShell();
+      showToast(`Masuk cepat sebagai ${found.nama}`, 'success');
+    });
+  });
+
+  document.getElementById('btn-desktop-logout')?.addEventListener('click', performLogout);
+  document.getElementById('btn-mobile-logout')?.addEventListener('click', performLogout);
+
+  (async function bootstrap() {
+    await initFirebaseIfProduction();
+    if (IS_PREVIEW) {
+      seedPreviewData();
+      restoreSession();
+      renderAppShell();
+      return;
+    }
+
+    restoreSession();
+    if (fbAuth && fbAuthMod && fbDb && fbMod) {
+      let initialized = false;
+      fbAuthMod.onAuthStateChanged(fbAuth, async (fbUser) => {
+        if (!fbUser) {
+          state.currentUser = null;
+          renderAppShell();
+          return;
+        }
+        if (state.currentUser && state.currentUser.id === fbUser.uid && initialized) return;
+        initialized = true;
+        try {
+          const userSnap = await fbMod.getDoc(fbMod.doc(fbDb, 'users', fbUser.uid));
+          if (!userSnap.exists() || userSnap.data().aktif === false) {
+            await fbAuthMod.signOut(fbAuth);
+            state.currentUser = null;
+            renderAppShell();
+            return;
+          }
+          const profile = { id: userSnap.id, ...userSnap.data() };
+          state.currentUser = profile;
+          renderAppShell();
+          await loadFirestoreData(profile);
+          renderAppShell();
+        } catch (err) {
+          console.error('Auth restore error:', err);
+          state.currentUser = null;
+          renderAppShell();
+        }
+      });
+    } else {
+      renderAppShell();
+    }
+  })();
+</script>
